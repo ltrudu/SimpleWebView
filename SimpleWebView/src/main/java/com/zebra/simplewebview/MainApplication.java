@@ -4,6 +4,7 @@ import android.app.Application;
 import android.content.Context;
 import android.content.IntentFilter;
 import android.os.Build;
+import androidx.core.content.ContextCompat;
 
 public class MainApplication extends Application {
 
@@ -18,13 +19,8 @@ public class MainApplication extends Application {
         IntentFilter filter = new IntentFilter();
         filter.addAction("android.app.action.APPLICATION_RESTRICTIONS_CHANGED");
 
-        // For Android 14+ (API 34+), use RECEIVER_EXPORTED flag for external MDM calls
-        if (Build.VERSION.SDK_INT >= 34) {
-            registerReceiver(managedConfigurationReceiver, filter, Context.RECEIVER_EXPORTED);
-        } else {
-            // For older versions, use standard registration
-            registerReceiver(managedConfigurationReceiver, filter);
-        }
+        // Use ContextCompat for proper compatibility across all Android versions
+        ContextCompat.registerReceiver(this, managedConfigurationReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override

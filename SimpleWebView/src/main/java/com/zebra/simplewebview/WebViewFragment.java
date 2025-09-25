@@ -1,8 +1,11 @@
 package com.zebra.simplewebview;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +13,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.fragment.app.Fragment;
+
+import java.net.URISyntaxException;
 
 public class WebViewFragment extends Fragment {
 
@@ -57,6 +62,21 @@ public class WebViewFragment extends Fragment {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                // Handle intent:// scheme
+                if (url.startsWith("intent://")) {
+                    try {
+                        Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                        startActivity(intent);
+                        return true;
+                    } catch (URISyntaxException e) {
+                        Log.e("WebViewFragment", "Failed to parse intent URI: " + url, e);
+                        return false;
+                    } catch (Exception e) {
+                        Log.e("WebViewFragment", "Failed to start intent: " + url, e);
+                        return false;
+                    }
+                }
+
                 view.loadUrl(url);
                 return true;
             }
