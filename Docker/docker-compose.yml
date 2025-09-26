@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  simple_webview_test:
+    build: .
+    image: simple_webview_test
+    container_name: simple_webview_test
+    environment:
+      - PORT=${SERVER_PORT:-4000}
+    ports:
+      - "${SERVER_PORT:-4000}:${SERVER_PORT:-4000}"
+    restart: unless-stopped
+    volumes:
+      - ./WebSite:/usr/local/apache2/htdocs
