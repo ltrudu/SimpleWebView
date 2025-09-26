@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Simple Webview"
 include(":SimpleWebView")
- 
+include(":intentreceivetest")
