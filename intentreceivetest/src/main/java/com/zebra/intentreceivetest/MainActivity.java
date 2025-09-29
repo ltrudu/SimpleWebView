@@ -138,13 +138,48 @@ public class MainActivity extends AppCompatActivity {
             addLineToResults("Action: " + action);
             addLineToResults("URI: " + data.toString());
 
-            // Extract and display the DATA parameter
-            String dataParam = data.getQueryParameter("DATA");
-            if (dataParam != null) {
-                addLineToResults("DATA Parameter:");
-                addLineToResults(dataParam);
+            String scheme = data.getScheme();
+            addLineToResults("Scheme: " + scheme);
+
+            if (Constants.ZEBRADATA_SCHEME.equals(scheme)) {
+                // Handle zebradata scheme with bundled extras
+                addLineToResults("--- Bundled Data ---");
+
+                // Extract string extra
+                String stringExtra = intent.getStringExtra(Constants.INTENT_EXTRA_STRING);
+                if (stringExtra != null) {
+                    addLineToResults("String Extra: " + stringExtra);
+                } else {
+                    addLineToResults("String Extra: null");
+                }
+
+                // Extract integer extra
+                int intExtra = intent.getIntExtra(Constants.INTENT_EXTRA_INTEGER, -999);
+                if (intExtra != -999) {
+                    addLineToResults("Integer Extra: " + intExtra);
+                } else {
+                    addLineToResults("Integer Extra: not found");
+                }
+
+                // Extract boolean extra
+                boolean boolExtra = intent.getBooleanExtra(Constants.INTENT_EXTRA_BOOLEAN, false);
+                boolean hasBooleanExtra = intent.hasExtra(Constants.INTENT_EXTRA_BOOLEAN);
+                if (hasBooleanExtra) {
+                    addLineToResults("Boolean Extra: " + boolExtra);
+                } else {
+                    addLineToResults("Boolean Extra: not found");
+                }
+
+                addLineToResults("--------------------");
             } else {
-                addLineToResults("No DATA parameter found");
+                // Handle other schemes (existing logic for URI intents)
+                String dataParam = data.getQueryParameter("DATA");
+                if (dataParam != null) {
+                    addLineToResults("DATA Parameter:");
+                    addLineToResults(dataParam);
+                } else {
+                    addLineToResults("No DATA parameter found");
+                }
             }
 
             addLineToResults("======================");

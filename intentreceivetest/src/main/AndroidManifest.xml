@@ -45,6 +45,14 @@
                     android:host="www.simplewebview.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
+
+            <!-- Intent filter for zebradata scheme -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="zebradata" />
+            </intent-filter>
         </activity>
     </application>
 

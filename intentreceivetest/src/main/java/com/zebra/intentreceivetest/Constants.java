@@ -14,4 +14,12 @@ public class Constants {
     public static final String SHARED_PREFERENCES_RESULTS_DEFAULT = "";
     public static final int SHARED_PREFERENCES_RESULTS_MAX_LENGTH = 50000;
 
+    // Intent extra keys for zebradata scheme
+    public static final String INTENT_EXTRA_STRING = "extra_string";
+    public static final String INTENT_EXTRA_INTEGER = "extra_integer";
+    public static final String INTENT_EXTRA_BOOLEAN = "extra_boolean";
+
+    // Zebradata scheme identifier
+    public static final String ZEBRADATA_SCHEME = "zebradata";
+
 }
