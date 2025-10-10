@@ -107,6 +107,7 @@ public class WebViewFragment extends Fragment {
                     }
                 }
 
+                Log.d(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Loading standard url: " + url);
                 view.loadUrl(url);
                 return true;
             }
