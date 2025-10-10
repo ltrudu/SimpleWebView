@@ -1,16 +1,24 @@
 package com.zebra.simplewebview;
 
+import android.app.ComponentCaller;
 import android.content.Context;
+import android.content.Intent;
 import android.content.RestrictionsManager;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
 
 public class MainActivity extends AppCompatActivity {
+
+    private String pendingUrl = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,12 +31,94 @@ public class MainActivity extends AppCompatActivity {
         // Enable full immersive mode
         enableImmersiveMode();
 
+        // Extract URL from intent before creating fragment
+        if(getIntent() != null) {
+            Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
+            pendingUrl = extractUrlFromIntent(getIntent());
+        }
+        else
+        {
+            Log.d(Constants.TAG, "MainActivity::OnCreate:: No Intent Received.");
+            pendingUrl = null;
+        }
+
         // Add WebViewFragment if not already added (to handle orientation changes)
         if (savedInstanceState == null) {
             WebViewFragment webViewFragment = new WebViewFragment();
+
+            // Pass the URL to the fragment if available
+            if (pendingUrl != null) {
+                Log.d(Constants.TAG, "MainActivity::OnCreate::pendingUrl is not null, sending url to webviewfragment: " + pendingUrl);
+                Bundle args = new Bundle();
+                args.putString(Constants.QUERY_URL, pendingUrl);
+                webViewFragment.setArguments(args);
+                pendingUrl = null; // Clear after passing to fragment
+            }
+
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
             transaction.replace(R.id.fragment_container, webViewFragment);
             transaction.commit();
+        }
+    }
+
+    @Override
+    public void onNewIntent(@NonNull Intent intent, @NonNull ComponentCaller caller) {
+        super.onNewIntent(intent, caller);
+        setIntent(intent);
+        handleIntent(intent);
+    }
+
+    /**
+     * Extract URL from intent data
+     * @param intent The intent to extract URL from
+     * @return The URL string or null if not found
+     */
+    private String extractUrlFromIntent(Intent intent) {
+        if (intent != null) {
+            Uri data = intent.getData();
+            if (data != null) {
+                String url = data.getQueryParameter(Constants.QUERY_URL);
+                if (url != null && !url.isEmpty()) {
+                    Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Found url: " + url);
+                    return url;
+                }
+                else
+                {
+                    Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: No url found at query parameter: " + Constants.QUERY_URL);
+                }
+            }
+            else
+            {
+                Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Intent data is null");
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Handle intent and load URL in WebView if available
+     * This is used when the activity is already running (onNewIntent)
+     */
+    private void handleIntent(Intent intent) {
+        Log.d(Constants.TAG, "MainActivity::handleIntent::");
+        String url = extractUrlFromIntent(intent);
+        if (url != null) {
+            Log.d(Constants.TAG, "MainActivity::handleIntent:: url found: " + url);
+            // Get the WebViewFragment and load the URL
+            WebViewFragment webViewFragment = (WebViewFragment) getSupportFragmentManager()
+                    .findFragmentById(R.id.fragment_container);
+            if (webViewFragment != null) {
+                Log.d(Constants.TAG, "MainActivity::handleIntent:: webviewfragment available, loading : " + url);
+                webViewFragment.loadUrl(url);
+            }
+            else
+            {
+                Log.d(Constants.TAG, "MainActivity::handleIntent::WebviewFragment not available, can't load url: " + url);
+            }
+        }
+        else
+        {
+            Log.d(Constants.TAG, "MainActivity::handleIntent:: no url found.");
         }
     }
 

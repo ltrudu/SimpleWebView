@@ -31,7 +31,32 @@ public class WebViewFragment extends Fragment {
 
         // Load URL and text zoom only if this is a fresh creation (not a configuration change)
         if (savedInstanceState == null) {
-            String urlToLoad = getUrlFromSharedPreferences();
+            Log.d(Constants.TAG, "WebViewFragment::onCreateView::Fresh creation");
+            // Check if URL was passed via arguments (from intent)
+            String urlToLoad = null;
+            Bundle args = getArguments();
+            if (args != null) {
+                Log.d(Constants.TAG, "WebViewFragment::onCreateView::Arguments found");
+                if (args.containsKey(Constants.QUERY_URL)) {
+                    urlToLoad = args.getString(Constants.QUERY_URL);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView::Argument " + Constants.QUERY_URL + " found with value: " + urlToLoad);
+                }
+                else
+                {
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: No Argument " + Constants.QUERY_URL + " found.");
+                }
+            }
+            else
+            {
+                Log.d(Constants.TAG, "WebViewFragment::onCreateView::No arguments found");
+            }
+
+            // If no URL from intent, use the one from SharedPreferences
+            if (urlToLoad == null || urlToLoad.isEmpty()) {
+                Log.d(Constants.TAG, "WebViewFragment::onCreateView::No url to load set, using SharedPreferences URL");
+                urlToLoad = getUrlFromSharedPreferences();
+            }
+
             textZoom = getTextZoomFromSharedPreferences();
             webView.loadUrl(urlToLoad);
         } else {
@@ -64,18 +89,20 @@ public class WebViewFragment extends Fragment {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
-
+                Log.d(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Trying to open URL: " + url);
                 // Handle intent:// scheme
                 if (url.startsWith("intent://")) {
+                    Log.d(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Trying to open an intent scheme url: " + url);
                     try {
                         Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                        Log.d(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Successfully decoded intent URL: " + intent.toString());
                         startActivity(intent);
                         return true;
                     } catch (URISyntaxException e) {
-                        Log.e("WebViewFragment", "Failed to parse intent URI: " + url, e);
+                        Log.e(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Failed to parse intent URI: " + url, e);
                         return false;
                     } catch (Exception e) {
-                        Log.e("WebViewFragment", "Failed to start intent: " + url, e);
+                        Log.e(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Failed to start intent: " + url, e);
                         return false;
                     }
                 }
@@ -136,5 +163,15 @@ public class WebViewFragment extends Fragment {
             webView.destroy();
         }
         super.onDestroy();
+    }
+
+    /**
+     * Load a URL in the WebView
+     * @param url The URL to load
+     */
+    public void loadUrl(String url) {
+        if (webView != null && url != null && !url.isEmpty()) {
+            webView.loadUrl(url);
+        }
     }
 }

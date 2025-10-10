@@ -23,7 +23,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="intent"
-                    android:host="www.simplewebview.com"
+                    android:host="www.intentviewer.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
 
@@ -33,7 +33,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="http"
-                    android:host="www.simplewebview.com"
+                    android:host="www.intentviewer.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
 
@@ -42,7 +42,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https"
-                    android:host="www.simplewebview.com"
+                    android:host="www.intentviewer.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
 

@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.io.UnsupportedEncodingException;
+import java.net.URISyntaxException;
 import java.net.URLDecoder;
 
 public class MainActivity extends AppCompatActivity {
@@ -31,6 +32,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView txt_countdown;
     private String mResults = "";
     private static final String TAG = "MainActivity";
+
+    private String callbackURLParam = "";
 
     /*
      Handler and runnable to scroll down textview
@@ -171,14 +174,26 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 addLineToResults("--------------------");
+                callbackURLParam = null;
             } else {
                 // Handle other schemes (existing logic for URI intents)
-                String dataParam = data.getQueryParameter("DATA");
+                String dataParam = data.getQueryParameter(Constants.QUERY_DATA);
                 if (dataParam != null) {
-                    addLineToResults("DATA Parameter:");
+                    addLineToResults(Constants.QUERY_DATA + " Parameter:");
                     addLineToResults(dataParam);
                 } else {
-                    addLineToResults("No DATA parameter found");
+                    addLineToResults("No " + Constants.QUERY_DATA + " parameter found");
+                }
+                callbackURLParam = data.getQueryParameter(Constants.QUERY_CALLBACK_URL);
+                if(callbackURLParam != null && callbackURLParam.isEmpty() == false)
+                {
+                    addLineToResults(Constants.QUERY_CALLBACK_URL +  " Parameter:");
+                    addLineToResults(callbackURLParam);
+                }
+                else
+                {
+                    addLineToResults("No " + Constants.QUERY_CALLBACK_URL + " parameter found");
+                    callbackURLParam = null;
                 }
             }
 
@@ -188,6 +203,36 @@ public class MainActivity extends AppCompatActivity {
             if (cb_close_countdown.isChecked()) {
                 startCountdown();
             }
+        }
+    }
+
+    private void handleCallbackURL()
+    {
+        if(callbackURLParam != null && callbackURLParam.isEmpty() == false)
+        {
+            // Handle intent:// scheme
+            if (callbackURLParam.startsWith("intent://")) {
+                try {
+                    Intent intentCallback = Intent.parseUri(callbackURLParam, Intent.URI_INTENT_SCHEME);
+                    startActivity(intentCallback);
+                } catch (URISyntaxException e) {
+                    addLineToResults("Failed to parse intent URI: " + callbackURLParam);
+                    addLineToResults(e.toString());
+                    Log.e("WebViewFragment", "Failed to parse intent URI: " + callbackURLParam, e);
+                } catch (Exception e) {
+                    addLineToResults("Failed to start intent: " + callbackURLParam);
+                    addLineToResults(e.toString());
+                    Log.e("WebViewFragment", "Failed to start intent: " + callbackURLParam, e);
+                }
+            }
+            else
+            {
+                addLineToResults("Callback URL is not a intent:// url: " + callbackURLParam);
+            }
+        }
+        else
+        {
+            addLineToResults("No callback URL specified.");
         }
     }
 
@@ -233,6 +278,14 @@ public class MainActivity extends AppCompatActivity {
 
         mCountdownSeconds = Constants.COUNTDOWN_IN_SECONDS;
         addLineToResults("Countdown started: " + Constants.COUNTDOWN_IN_SECONDS + " seconds");
+        if(callbackURLParam == null || callbackURLParam.isEmpty() == true)
+        {
+            addLineToResults("Will close app after countdown.");
+        }
+        else
+        {
+            addLineToResults("Will process url after countdown: " + callbackURLParam);
+        }
         txt_countdown.setVisibility(TextView.VISIBLE);
 
         mCountdownRunnable = new Runnable() {
@@ -248,8 +301,15 @@ public class MainActivity extends AppCompatActivity {
                     // Countdown finished
                     txt_countdown.setText("0");
                     mCountdownHandler.postDelayed(() -> {
-                        addLineToResults("Countdown finished. Closing app.");
-                        finish();
+                        if(callbackURLParam == null || callbackURLParam.isEmpty() == true) {
+                            addLineToResults("Countdown finished. Closing app.");
+                            finish();
+                        }
+                        else
+                        {
+                            addLineToResults("Handling call back URL");
+                            handleCallbackURL();
+                        }
                     }, 500);
                 }
             }

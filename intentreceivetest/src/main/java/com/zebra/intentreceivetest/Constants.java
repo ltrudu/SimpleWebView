@@ -14,6 +14,11 @@ public class Constants {
     public static final String SHARED_PREFERENCES_RESULTS_DEFAULT = "";
     public static final int SHARED_PREFERENCES_RESULTS_MAX_LENGTH = 50000;
 
+    // Query names for intent url
+    public static final String QUERY_DATA = "DATA";
+    public static final String QUERY_CALLBACK_URL = "CALLBACK_APP_URL";
+    public static final String QUERY_URI = "URL";
+
     // Intent extra keys for zebradata scheme
     public static final String INTENT_EXTRA_STRING = "extra_string";
     public static final String INTENT_EXTRA_INTEGER = "extra_integer";
