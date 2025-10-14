@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Default URL to load -->
+    <restriction
+        android:key="url"
+        android:title="Default URL"
+        android:restrictionType="string"
+        android:defaultValue="https://www.zebra.com" />
+
+    <!-- Text zoom level -->
+    <restriction
+        android:key="text_zoom"
+        android:title="Text Zoom"
+        android:restrictionType="integer"
+        android:defaultValue="100" />
+
+    <!-- URL Override Search Value -->
+    <restriction
+        android:key="url_override_search"
+        android:title="URL Override Search Value"
+        android:restrictionType="string"
+        android:defaultValue="" />
+
+    <!-- URL Override Replace Value -->
+    <restriction
+        android:key="url_override_replace"
+        android:title="URL Override Replace Value"
+        android:restrictionType="string"
+        android:defaultValue="" />
+
+</restrictions>

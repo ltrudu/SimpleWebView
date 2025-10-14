@@ -42,6 +42,22 @@ public class ManagedConfigurationReceiver extends BroadcastReceiver {
             editor.putInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, textZoom);
         }
 
+        // Update URL override search value if provided in managed configuration
+        if (restrictions.containsKey(Constants.SHARED_PREFERENCES_URL_OVERRIDE_SEARCH_VALUE)) {
+            String urlOverrideSearch = restrictions.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_SEARCH_VALUE);
+            if (urlOverrideSearch != null) {
+                editor.putString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_SEARCH_VALUE, urlOverrideSearch);
+            }
+        }
+
+        // Update URL override replace value if provided in managed configuration
+        if (restrictions.containsKey(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE)) {
+            String urlOverrideReplace = restrictions.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE);
+            if (urlOverrideReplace != null) {
+                editor.putString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE, urlOverrideReplace);
+            }
+        }
+
         editor.apply();
     }
 
