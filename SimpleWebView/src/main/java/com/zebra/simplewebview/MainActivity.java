@@ -77,14 +77,22 @@ public class MainActivity extends AppCompatActivity {
         if (intent != null) {
             Uri data = intent.getData();
             if (data != null) {
-                String url = data.getQueryParameter(Constants.QUERY_URL);
-                if (url != null && !url.isEmpty()) {
-                    Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Found url: " + url);
-                    return url;
-                }
-                else
-                {
-                    Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: No url found at query parameter: " + Constants.QUERY_URL);
+                String path = data.getPath();
+                if(path != null) {
+                    if (path.startsWith(Constants.DEEP_LINK_PREFIX)) {
+                        // This is a deeplink, expect to get the url in the URL Query
+                        String url = data.getQueryParameter(Constants.QUERY_URL);
+                        if (url != null && !url.isEmpty()) {
+                            Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Found url: " + url);
+                            return url;
+                        } else {
+                            Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: No url found at query parameter: " + Constants.QUERY_URL);
+                        }
+                    }
+                    else
+                    {
+                        return data.toString();
+                    }
                 }
             }
             else
@@ -169,7 +177,7 @@ public class MainActivity extends AppCompatActivity {
 
             // Update text zoom if provided in managed configuration
             if (restrictions.containsKey(Constants.SHARED_PREFERENCES_TEXT_ZOOM)) {
-                int textZoom = restrictions.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.TEXT_ZOOM_DEFAULT);
+                int textZoom = restrictions.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.DEFAULT_TEXT_ZOOM);
                 editor.putInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, textZoom);
             }
 

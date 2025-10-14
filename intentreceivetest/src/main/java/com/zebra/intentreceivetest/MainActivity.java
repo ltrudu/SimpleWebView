@@ -227,7 +227,17 @@ public class MainActivity extends AppCompatActivity {
             }
             else
             {
-                addLineToResults("Callback URL is not a intent:// url: " + callbackURLParam);
+                if(callbackURLParam.startsWith("http://") || callbackURLParam.startsWith("https://"))
+                {
+                    addLineToResults("Callback URL is a classic http/https uri: " + callbackURLParam);
+                    Uri webpage = Uri.parse(callbackURLParam);
+                    Intent viewIntent = new Intent(Intent.ACTION_VIEW, webpage);
+                    startActivity(viewIntent);
+                }
+                else
+                {
+                    addLineToResults("Callback URL is not recognized: " + callbackURLParam);
+                }
             }
         }
         else

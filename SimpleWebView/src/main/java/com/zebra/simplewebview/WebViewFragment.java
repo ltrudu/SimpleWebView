@@ -3,7 +3,6 @@ package com.zebra.simplewebview;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -21,6 +20,8 @@ public class WebViewFragment extends Fragment {
 
     private WebView webView;
     private int textZoom;
+    private String SourceURLOverrideSearch = "";
+    private String SourceURLOverrideReplace = "";
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -58,7 +59,7 @@ public class WebViewFragment extends Fragment {
             }
 
             textZoom = getTextZoomFromSharedPreferences();
-            webView.loadUrl(urlToLoad);
+            webView.loadUrl(getReplacedURLIfNecessary(urlToLoad));
         } else {
             textZoom = getTextZoomFromSharedPreferences();
         }
@@ -80,6 +81,9 @@ public class WebViewFragment extends Fragment {
         // Set text zoom from SharedPreferences
         textZoom = getTextZoomFromSharedPreferences();
         webSettings.setTextZoom(textZoom);
+
+        SourceURLOverrideSearch = getUrlOverrideSearchFromSharedPreferences();
+        SourceURLOverrideReplace = getUrlOverrideReplaceFromSharedPreferences();
 
         // Set user agent
         webSettings.setUserAgentString(webSettings.getUserAgentString());
@@ -106,12 +110,20 @@ public class WebViewFragment extends Fragment {
                         return false;
                     }
                 }
-                
-                Log.d(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Loading standard url: " + url);
-                view.loadUrl(url);
+                view.loadUrl(getReplacedURLIfNecessary(url));
                 return true;
             }
         });
+    }
+
+    private String getUrlOverrideSearchFromSharedPreferences() {
+        SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_SEARCH_VALUE, Constants.DEFAULT_URL_OVERRIDE_SEARCH_VALUE);
+    }
+
+    private String getUrlOverrideReplaceFromSharedPreferences() {
+        SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE, Constants.DEFAULT_URL_OVERRIDE_REPLACE_VALUE);
     }
 
     private String getUrlFromSharedPreferences() {
@@ -121,7 +133,7 @@ public class WebViewFragment extends Fragment {
 
     private int getTextZoomFromSharedPreferences() {
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.TEXT_ZOOM_DEFAULT);
+        return sharedPreferences.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.DEFAULT_TEXT_ZOOM);
     }
 
     @Override
@@ -172,7 +184,24 @@ public class WebViewFragment extends Fragment {
      */
     public void loadUrl(String url) {
         if (webView != null && url != null && !url.isEmpty()) {
-            webView.loadUrl(url);
+            webView.loadUrl(getReplacedURLIfNecessary(url));
         }
+    }
+
+    private String getReplacedURLIfNecessary(String url) {
+        if(SourceURLOverrideSearch.isEmpty() == true) {
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::SourceURLOverrideSearch is empty");
+             return url;
+         }
+         else
+         {
+             String replacedURL = url.replace(SourceURLOverrideSearch, SourceURLOverrideReplace);
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Overriding URL values: " + url);
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Search: " + SourceURLOverrideSearch);
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Replace: " + SourceURLOverrideReplace);
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Result: " + replacedURL);
+
+             return replacedURL;
+         }
     }
 }

@@ -38,7 +38,7 @@ public class ManagedConfigurationReceiver extends BroadcastReceiver {
 
         // Update text zoom if provided in managed configuration
         if (restrictions.containsKey(Constants.SHARED_PREFERENCES_TEXT_ZOOM)) {
-            int textZoom = restrictions.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.TEXT_ZOOM_DEFAULT);
+            int textZoom = restrictions.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.DEFAULT_TEXT_ZOOM);
             editor.putInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, textZoom);
         }
 
