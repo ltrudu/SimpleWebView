@@ -26,5 +26,4 @@ public class Constants {
 
     // Intent parameters
     public static final String DEEP_LINK_PREFIX = "/applinks/";
-    public static final String QUERY_URL = "URL";
 }
