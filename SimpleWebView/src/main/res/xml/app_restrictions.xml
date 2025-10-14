@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Default URL to load -->
+    <restriction
+        android:key="url"
+        android:title="Default URL"
+        android:description="The URL that will be loaded when the app starts"
+        android:restrictionType="string"
+        android:defaultValue="http://192.168.1.188:4000" />
+
+    <!-- Text zoom level -->
+    <restriction
+        android:key="text_zoom"
+        android:title="Text Zoom"
+        android:description="Text zoom percentage (default: 100)"
+        android:restrictionType="integer"
+        android:defaultValue="100" />
+
+    <!-- URL Override Search Value -->
+    <restriction
+        android:key="url_override_search"
+        android:title="URL Override Search Value"
+        android:description="Search string to find in URLs for replacement"
+        android:restrictionType="string"
+        android:defaultValue="" />
+
+    <!-- URL Override Replace Value -->
+    <restriction
+        android:key="url_override_replace"
+        android:title="URL Override Replace Value"
+        android:description="Replacement string for URL override"
+        android:restrictionType="string"
+        android:defaultValue="" />
+
+</restrictions>
