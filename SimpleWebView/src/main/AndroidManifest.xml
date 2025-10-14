@@ -42,10 +42,16 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http"
+                <!--data android:scheme="http"
                     android:host="www.simplewebview.com"/>
                 <data android:scheme="https"
                     android:host="www.simplewebview.com"/>
+                <data android:scheme="http"
+                    android:host="pos.prprod.adeiz.com"/>
+                <data android:scheme="https"
+                    android:host="pos.prprod.adeiz.com"/-->
+                <data android:scheme="https" />
+                <data android:scheme="http" />
             </intent-filter>
 
             <!-- Intent filter for HTTP/HTTPS schemes with applinks prefix -->
