@@ -17,32 +17,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Intent filter for custom intent scheme -->
+            <!-- Intent filter for Intent/HTTP/HTTPS schemes -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="intent"
-                    android:host="www.intentviewer.com"
+                    android:host="www.intentreceivetest.com"
                     android:pathPrefix="/applinks/" />
-            </intent-filter>
-
-            <!-- Intent filter for HTTP/HTTPS schemes -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="http"
-                    android:host="www.intentviewer.com"
+                    android:host="www.intentreceivetest.com"
                     android:pathPrefix="/applinks/" />
-            </intent-filter>
-
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https"
-                    android:host="www.intentviewer.com"
+                    android:host="www.intentreceivetest.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
 
