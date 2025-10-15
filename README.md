@@ -9,6 +9,11 @@ A minimal Android application that displays a webpage in a WebView with full imm
 - Configurable default URL and text zoom
 - Managed configuration support for enterprise deployment
 - Handles orientation changes gracefully
+- Handles intent URI Schemes
+
+## Test URI Scheme
+- Extract the source code:
+https://github.com/ltrudu/SimpleWebView.git
 
 ## Customization
 
