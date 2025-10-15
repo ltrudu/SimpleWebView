@@ -110,7 +110,10 @@ public class WebViewFragment extends Fragment {
                         return false;
                     }
                 }
+
+              
                 view.loadUrl(getReplacedURLIfNecessary(url));
+
                 return true;
             }
         });
