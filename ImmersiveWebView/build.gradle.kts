@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.zebra.simplewebview"
+    namespace = "com.zebra.immersivewebview"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.zebra.simplewebview"
+        applicationId = "com.zebra.immersivewebview"
         minSdk = 29
         targetSdk = 36
         versionCode = 6

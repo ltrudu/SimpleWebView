@@ -33,7 +33,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="intent"
-                    android:host="www.simplewebview.com"
+                    android:host="www.immersivewebview.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
 
@@ -53,9 +53,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="http"
-                    android:host="www.simplewebview.com"/>
+                    android:host="www.immersivewebview.com"/>
                 <data android:scheme="https"
-                    android:host="www.simplewebview.com"/>
+                    android:host="www.immersivewebview.com"/>
             </intent-filter>
 
             <!-- Intent filter for HTTP/HTTPS schemes with applinks prefix used to send deeplinks with intents -->
@@ -64,10 +64,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="http"
-                    android:host="www.simplewebview.com"
+                    android:host="www.immersivewebview.com"
                     android:pathPrefix="/applinks/" />
                 <data android:scheme="https"
-                android:host="www.simplewebview.com"
+                android:host="www.immersivewebview.com"
                 android:pathPrefix="/applinks/" />
             </intent-filter>
         </activity>

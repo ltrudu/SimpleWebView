@@ -1,9 +1,8 @@
-package com.zebra.simplewebview;
+package com.zebra.immersivewebview;
 
 import android.app.Application;
-import android.content.Context;
 import android.content.IntentFilter;
-import android.os.Build;
+
 import androidx.core.content.ContextCompat;
 
 public class MainApplication extends Application {
