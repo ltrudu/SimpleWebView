@@ -20,5 +20,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Simple Webview"
-include(":SimpleWebView")
+include(":ImmersiveWebView")
 include(":intentreceivetest")

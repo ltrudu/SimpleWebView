@@ -33,11 +33,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="intent"
-                    android:host="www.simplewebview.com"
+                    android:host="www.immersivewebview.com"
                     android:pathPrefix="/applinks/" />
             </intent-filter>
 
-            <!-- Intent filter for HTTP/HTTPS schemes to make it Default Browser Capable
+            <!-- Intent filter for HTTP/HTTPS schemes to make it Default Browser Capable -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -45,24 +45,19 @@
                 <data android:scheme="http"/>
                 <data android:scheme="https"/>
             </intent-filter>
-            -->
+            
 
-            <!-- Intent filter for HTTP/HTTPS schemes with hostname to open specific host names -->
+            <!-- Intent filter for HTTP/HTTPS schemes with hostname to open specific host names
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <!--data android:scheme="http"
-                    android:host="www.simplewebview.com"/>
-                <data android:scheme="https"
-                    android:host="www.simplewebview.com"/>
                 <data android:scheme="http"
-                    android:host="pos.prprod.adeiz.com"/>
+                    android:host="www.immersivewebview.com"/>
                 <data android:scheme="https"
-                    android:host="pos.prprod.adeiz.com"/-->
-                <data android:scheme="https" />
-                <data android:scheme="http" />
+                    android:host="www.immersivewebview.com"/>
             </intent-filter>
+	    -->
 
             <!-- Intent filter for HTTP/HTTPS schemes with applinks prefix used to send deeplinks with intents -->
             <intent-filter android:autoVerify="true">
@@ -70,10 +65,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="http"
-                    android:host="www.simplewebview.com"
+                    android:host="www.immersivewebview.com"
                     android:pathPrefix="/applinks/" />
                 <data android:scheme="https"
-                android:host="www.simplewebview.com"
+                android:host="www.immersivewebview.com"
                 android:pathPrefix="/applinks/" />
             </intent-filter>
         </activity>

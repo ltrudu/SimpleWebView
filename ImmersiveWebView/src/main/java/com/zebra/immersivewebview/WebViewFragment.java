@@ -1,4 +1,4 @@
-package com.zebra.simplewebview;
+package com.zebra.immersivewebview;
 
 import android.content.Context;
 import android.content.Intent;
