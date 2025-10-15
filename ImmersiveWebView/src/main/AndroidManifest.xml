@@ -73,6 +73,33 @@
             </intent-filter>
         </activity>
 
+        <receiver
+            android:name=".ManagedConfigurationReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.APPLICATION_RESTRICTIONS_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".SetupConfigurationReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.IMMERSIVEWEBVIEW_SETUP" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ShortCutCreatorReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.IMMERSIVEWEBVIEW_SHORTCUT_CREATOR_CALLED" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>

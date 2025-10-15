@@ -11,6 +11,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,8 @@ import androidx.fragment.app.FragmentTransaction;
 public class MainActivity extends AppCompatActivity {
 
     private String pendingUrl = null;
+
+    private Preferences shortCutPreferences = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,9 +35,15 @@ public class MainActivity extends AppCompatActivity {
         enableImmersiveMode();
 
         // Extract URL from intent before creating fragment
-        if(getIntent() != null) {
+        Intent intent = getIntent();
+        if(intent != null) {
             Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
-            pendingUrl = extractUrlFromIntent(getIntent());
+            if(intent.getStringExtra(Constants.SHORTCUT_URL) == null)
+                pendingUrl = extractUrlFromIntent(intent);
+            else
+            {
+                extractShortCutPreferencesFromIntent(intent);
+            }
         }
         else
         {
@@ -45,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
         // Add WebViewFragment if not already added (to handle orientation changes)
         if (savedInstanceState == null) {
             WebViewFragment webViewFragment = new WebViewFragment();
+
 
             // Pass the URL to the fragment if available
             if (pendingUrl != null) {
@@ -68,6 +78,40 @@ public class MainActivity extends AppCompatActivity {
         handleIntent(intent);
     }
 
+    private void extractShortCutPreferencesFromIntent(Intent intent)
+    {
+        shortCutPreferences = new Preferences();
+
+        // Update URL if provided in intent
+        if (intent.hasExtra(Constants.SHORTCUT_URL)) {
+            shortCutPreferences.URL = intent.getStringExtra(Constants.SHORTCUT_URL);
+            pendingUrl = shortCutPreferences.URL;
+        }
+
+        if(shortCutPreferences.URL == null || shortCutPreferences.URL.isEmpty()){
+            Toast.makeText(this, "URL Not found in shortcut", Toast.LENGTH_LONG).show();
+            Log.e(Constants.TAG, "URL Not found in shortcut");
+            return;
+        }
+
+        // Update text zoom if provided in intent
+        if (intent.hasExtra(Constants.SHORTCUT_TEXT_ZOOM)) {
+            int zoom = intent.getIntExtra(Constants.SHORTCUT_TEXT_ZOOM, -1);
+            shortCutPreferences.TextZoom = zoom != -1 ? zoom : null;
+        }
+
+        // Update URL override search value if provided in intent
+        if (intent.hasExtra(Constants.SHORTCUT_URL_OVERRIDE_SEARCH_VALUE)) {
+            shortCutPreferences.SourceURLOverrideSearch = intent.getStringExtra(Constants.SHORTCUT_URL_OVERRIDE_SEARCH_VALUE);
+        }
+
+        // Update URL override replace value if provided in intent
+        if (intent.hasExtra(Constants.SHORTCUT_URL_OVERRIDE_REPLACE_VALUE)) {
+            shortCutPreferences.SourceURLOverrideReplace = intent.getStringExtra(Constants.SHORTCUT_URL_OVERRIDE_REPLACE_VALUE);
+        }
+
+    }
+
     /**
      * Extract URL from intent data
      * @param intent The intent to extract URL from
@@ -77,8 +121,10 @@ public class MainActivity extends AppCompatActivity {
         if (intent != null) {
             Uri data = intent.getData();
             if (data != null) {
+                Log.d(Constants.TAG, "Intent data: " + data.toString());
                 String path = data.getPath();
                 if(path != null) {
+                    Log.d(Constants.TAG, "Intent path: " + path);
                     if (path.startsWith(Constants.DEEP_LINK_PREFIX)) {
                         // This is a deeplink, expect to get the url in the URL Query
                         String url = data.getQueryParameter(Constants.QUERY_URL);
@@ -97,6 +143,12 @@ public class MainActivity extends AppCompatActivity {
             }
             else
             {
+                String shortCutURL = intent.getStringExtra(Constants.SHORTCUT_URL);
+                if(shortCutURL != null && shortCutURL.isEmpty() == false)
+                {
+                    // This is a shortcut intent
+
+                }
                 Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Intent data is null");
             }
         }
@@ -168,10 +220,10 @@ public class MainActivity extends AppCompatActivity {
             SharedPreferences.Editor editor = sharedPreferences.edit();
 
             // Update URL if provided in managed configuration
-            if (restrictions.containsKey(Constants.URL_SHARED_PREFERENCES)) {
-                String url = restrictions.getString(Constants.URL_SHARED_PREFERENCES);
+            if (restrictions.containsKey(Constants.SHARED_PREFERENCES_URL)) {
+                String url = restrictions.getString(Constants.SHARED_PREFERENCES_URL);
                 if (url != null && !url.isEmpty()) {
-                    editor.putString(Constants.URL_SHARED_PREFERENCES, url);
+                    editor.putString(Constants.SHARED_PREFERENCES_URL, url);
                 }
             }
 

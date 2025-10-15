@@ -28,7 +28,6 @@ public class WebViewFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_webview, container, false);
 
         webView = view.findViewById(R.id.webview);
-        setupWebView();
 
         // Load URL and text zoom only if this is a fresh creation (not a configuration change)
         if (savedInstanceState == null) {
@@ -44,6 +43,7 @@ public class WebViewFragment extends Fragment {
                 }
                 else
                 {
+                    // Check if we have arguments from the shortcut
                     Log.d(Constants.TAG, "WebViewFragment::onCreateView:: No Argument " + Constants.QUERY_URL + " found.");
                 }
             }
@@ -58,12 +58,11 @@ public class WebViewFragment extends Fragment {
                 urlToLoad = getUrlFromSharedPreferences();
             }
 
-            textZoom = getTextZoomFromSharedPreferences();
             webView.loadUrl(getReplacedURLIfNecessary(urlToLoad));
-        } else {
-            textZoom = getTextZoomFromSharedPreferences();
         }
 
+        textZoom = getTextZoomFromSharedPreferences();
+        setupWebView();
         return view;
     }
 
@@ -126,12 +125,12 @@ public class WebViewFragment extends Fragment {
 
     private String getUrlOverrideReplaceFromSharedPreferences() {
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE, Constants.DEFAULT_URL_OVERRIDE_REPLACE_VALUE);
+        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE, Constants.DEFAULT_URL_OVERRIDE_REPLACE_VALUE);
     }
 
     private String getUrlFromSharedPreferences() {
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getString(Constants.URL_SHARED_PREFERENCES, Constants.DEFAULT_URL);
+        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL, Constants.DEFAULT_URL);
     }
 
     private int getTextZoomFromSharedPreferences() {

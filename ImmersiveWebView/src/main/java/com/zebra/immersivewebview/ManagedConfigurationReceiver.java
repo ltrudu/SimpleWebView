@@ -11,7 +11,7 @@ public class ManagedConfigurationReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if ("android.app.action.APPLICATION_RESTRICTIONS_CHANGED".equals(intent.getAction())) {
+        if (Constants.MANAGED_CONFIGURATION_RECEIVER_ACTION.equals(intent.getAction())) {
             // Get the restrictions manager
             RestrictionsManager restrictionsManager = (RestrictionsManager) context.getSystemService(Context.RESTRICTIONS_SERVICE);
             Bundle restrictions = restrictionsManager.getApplicationRestrictions();
@@ -29,10 +29,10 @@ public class ManagedConfigurationReceiver extends BroadcastReceiver {
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
         // Update URL if provided in managed configuration
-        if (restrictions.containsKey(Constants.URL_SHARED_PREFERENCES)) {
-            String url = restrictions.getString(Constants.URL_SHARED_PREFERENCES);
+        if (restrictions.containsKey(Constants.SHARED_PREFERENCES_URL)) {
+            String url = restrictions.getString(Constants.SHARED_PREFERENCES_URL);
             if (url != null && !url.isEmpty()) {
-                editor.putString(Constants.URL_SHARED_PREFERENCES, url);
+                editor.putString(Constants.SHARED_PREFERENCES_URL, url);
             }
         }
 
@@ -51,10 +51,10 @@ public class ManagedConfigurationReceiver extends BroadcastReceiver {
         }
 
         // Update URL override replace value if provided in managed configuration
-        if (restrictions.containsKey(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE)) {
-            String urlOverrideReplace = restrictions.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE);
+        if (restrictions.containsKey(Constants.SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE)) {
+            String urlOverrideReplace = restrictions.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE);
             if (urlOverrideReplace != null) {
-                editor.putString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE, urlOverrideReplace);
+                editor.putString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE, urlOverrideReplace);
             }
         }
 
