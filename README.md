@@ -13,7 +13,6 @@ For complete documentation, including setup guides, configuration options, and u
 - Configurable default URL and text zoom
 - Managed configuration support for enterprise deployment
 - Intent-based configuration support
-- Dynamic shortcut creation via intents
 - URL override/rewriting capabilities
 - Handles orientation changes gracefully
 - Handles intent URI Schemes
@@ -109,7 +108,6 @@ The application supports multiple configuration methods:
 For detailed configuration instructions, see:
 - [Managed Configuration Guide](wiki/Managed-Configuration.md)
 - [Setup with Intent Guide](wiki/Setup-with-Intent.md)
-- [Create Shortcuts Guide](wiki/Create-Shortcut-with-Intent.md)
 
 ## Requirements
 
@@ -122,6 +120,5 @@ For detailed configuration instructions, see:
 - [**Quickstart Guide**](wiki/Quickstart-Guide.md) - Installation and basic setup
 - [**Managed Configuration**](wiki/Managed-Configuration.md) - Enterprise configuration
 - [**Setup with Intent**](wiki/Setup-with-Intent.md) - Intent-based configuration
-- [**Create Shortcut with Intent**](wiki/Create-Shortcut-with-Intent.md) - Dynamic shortcuts
 - [**Running the Test Web Server**](wiki/Running-the-Test-WebServer.md) - Docker setup and usage
 - [**Testing with Intent Receiver**](wiki/Testing-with-Intent-Receiver.md) - Intent handling and callback testing

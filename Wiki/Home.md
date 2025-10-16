@@ -40,13 +40,10 @@ Comprehensive guide to all managed configuration parameters available for enterp
 ### 3. [Setup with Intent](Setup-with-Intent.md)
 Details about the `SetupConfigurationReceiver` and how to configure the application using broadcast intents, including ADB command examples.
 
-### 4. [Create Shortcut with Intent](Create-Shortcut-with-Intent.md)
-Complete documentation for the `ShortcutCreatorReceiver` that allows dynamic creation of home screen shortcuts with custom settings.
-
-### 5. [Running the Test Web Server](Running-the-Test-WebServer.md)
+### 4. [Running the Test Web Server](Running-the-Test-WebServer.md)
 Complete guide to setting up and using the Docker-based test web server, including detailed explanations of the setup and update scripts.
 
-### 6. [Testing with the Intent Receiver Application](Testing-with-Intent-Receiver.md)
+### 5. [Testing with the Intent Receiver Application](Testing-with-Intent-Receiver.md)
 Learn how to test ImmersiveWebView's intent handling and callback functionality using Deep Link Mode and Browser Mode with the Intent Receiver test application.
 
 ## Quick Links
