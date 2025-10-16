@@ -10,8 +10,8 @@ android {
         applicationId = "com.zebra.intentreceivetest"
         minSdk = 34
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
