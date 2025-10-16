@@ -4,7 +4,7 @@ A minimal Android application that displays a webpage in a WebView with full imm
 
 ## Documentation
 
-For complete documentation, including setup guides, configuration options, and usage examples, see the [**Wiki Documentation**](wiki/Home.md).
+For complete documentation, including setup guides, configuration options, and usage examples, see the [**Wiki Documentation**](Wiki/Home.md).
 
 ## Features
 
