@@ -20,10 +20,6 @@ For complete documentation, including setup guides, configuration options, and u
 - Can be set as default browser
 - Custom link registration support
 
-## Test URI Scheme
-- Extract the source code:
-https://github.com/ltrudu/ImmersiveWebView.git
-
 ## Customization
 
 Developers can customize the app by modifying the constants in `ImmersiveWebView/src/main/java/com/zebra/immersivewebview/Constants.java`:
