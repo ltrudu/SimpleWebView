@@ -399,4 +399,4 @@ Key methods:
 
 ## Support
 
-For issues or questions about intent-based configuration, visit the [GitHub repository](https://github.com/ltrudu/SimpleWebView).
+For issues or questions about intent-based configuration, visit the [GitHub repository](https://github.com/ltrudu/ImmersiveWebView).

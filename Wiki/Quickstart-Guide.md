@@ -14,8 +14,8 @@ This guide will help you get started with Immersive WebView quickly, from instal
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/ltrudu/SimpleWebView.git
-   cd SimpleWebView
+   git clone https://github.com/ltrudu/ImmersiveWebView.git
+   cd ImmersiveWebView
    ```
 
 2. **Build the application**:
@@ -53,105 +53,48 @@ After installation:
 
 The project includes a Docker-based Apache web server for local testing. This is useful for testing the application with your own HTML content without requiring an internet connection.
 
-### Docker Setup
+For complete details about the test server, including detailed script explanations, troubleshooting, and customization options, see the [**Running the Test Web Server**](Running-the-Test-WebServer.md) guide.
 
-#### Step 1: Install Docker Desktop
+### Quick Docker Setup
 
-If you haven't already, download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/) for your operating system.
-
-#### Step 2: Navigate to Docker Directory
-
+**Windows**:
 ```bash
 cd Docker
-```
-
-#### Step 3: Run Setup Script
-
-**On Windows**:
-```bash
 setup-docker.bat
 ```
 
-**On Linux/Mac**, create a similar script or run manually:
+**Linux/Mac** (using docker-compose):
 ```bash
-docker build -t simple_webview_test .
-docker run -d --name SimpleWebView -p 4000:4000 -v "$(pwd)/WebSite:/usr/local/apache2/htdocs" --restart unless-stopped simple_webview_test
+cd Docker
+docker-compose up -d --build
 ```
 
-The script will:
-- Check if Docker is installed and running
-- Stop and remove any existing container
-- Build the Docker image
-- Start the container on port 4000 (default)
-- Mount the `WebSite` folder for live content updates
+The server will be available at `http://localhost:4000`
 
-#### Step 4: Verify Server is Running
+### Quick Access URLs
 
-Open a web browser and navigate to:
-```
-http://localhost:4000
-```
+- **From your computer**: `http://localhost:4000`
+- **From Android emulator**: `http://10.0.2.2:4000`
+- **From physical device**: `http://YOUR_COMPUTER_IP:4000`
 
-You should see the test website.
+### Updating Content
 
-### Accessing from Android Device
-
-To access the Docker server from your Android device or emulator:
-
-#### For Emulator:
-Use the special IP address `10.0.2.2`:
-```
-http://10.0.2.2:4000
-```
-
-#### For Physical Device:
-Use your computer's local IP address (e.g., `192.168.1.100`):
-```
-http://192.168.1.100:4000
-```
-
-To find your computer's IP address:
-- **Windows**: `ipconfig` (look for IPv4 Address)
-- **Linux/Mac**: `ifconfig` or `ip addr`
-
-### Updating Test Content
-
-The `Docker/WebSite` folder contains the web content served by the Apache server. You can modify these files:
-
-- `index.html` - Main page
-- `testpage.html` - Test page 1
-- `testpage2.html` - Test page 2
-
-After modifying files, run the update script:
-
-**On Windows**:
+**Windows**:
 ```bash
+cd Docker
 update-docker.bat
 ```
 
-**Manual update**:
-```bash
-docker cp WebSite/. SimpleWebView:/usr/local/apache2/htdocs/
-```
+Or simply edit files in `Docker/WebSite/` - changes are reflected immediately due to volume mounting.
 
-No restart required - simply refresh your browser to see changes.
+### Need Help?
 
-### Docker Management Commands
-
-```bash
-# Stop the container
-docker stop SimpleWebView
-
-# Start the container
-docker start SimpleWebView
-
-# View logs
-docker logs SimpleWebView
-
-# Remove the container (when done)
-docker stop SimpleWebView
-docker rm SimpleWebView
-```
+See the complete [Running the Test Web Server](Running-the-Test-WebServer.md) guide for:
+- Detailed script explanations
+- Troubleshooting common issues
+- Custom configuration options
+- Manual Docker commands
+- Best practices
 
 ## Configuring the App to Use Your Test Server
 
@@ -222,4 +165,4 @@ intent://www.immersivewebview.com/applinks/*
 
 ## Support
 
-For issues, feature requests, or contributions, visit the [GitHub repository](https://github.com/ltrudu/SimpleWebView).
+For issues, feature requests, or contributions, visit the [GitHub repository](https://github.com/ltrudu/ImmersiveWebView).

@@ -525,4 +525,4 @@ Key points:
 
 ## Support
 
-For issues or questions about shortcut creation, visit the [GitHub repository](https://github.com/ltrudu/SimpleWebView).
+For issues or questions about shortcut creation, visit the [GitHub repository](https://github.com/ltrudu/ImmersiveWebView).

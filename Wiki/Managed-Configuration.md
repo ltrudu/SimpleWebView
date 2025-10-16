@@ -311,4 +311,4 @@ public static final String SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE = "url_
 
 ## Support
 
-For EMM-specific configuration issues, consult your EMM provider's documentation. For app-related issues, visit the [GitHub repository](https://github.com/ltrudu/SimpleWebView).
+For EMM-specific configuration issues, consult your EMM provider's documentation. For app-related issues, visit the [GitHub repository](https://github.com/ltrudu/ImmersiveWebView).

@@ -32,7 +32,7 @@ Immersive WebView is a specialized Android application that displays web content
 ## Table of Contents
 
 ### 1. [Quickstart Guide](Quickstart-Guide.md)
-Learn how to install the application and use the Docker scripts for local testing with a sample web server.
+Learn how to install the application and get started quickly with basic configuration.
 
 ### 2. [Managed Configuration](Managed-Configuration.md)
 Comprehensive guide to all managed configuration parameters available for enterprise deployment and EMM/MDM systems.
@@ -43,9 +43,15 @@ Details about the `SetupConfigurationReceiver` and how to configure the applicat
 ### 4. [Create Shortcut with Intent](Create-Shortcut-with-Intent.md)
 Complete documentation for the `ShortcutCreatorReceiver` that allows dynamic creation of home screen shortcuts with custom settings.
 
+### 5. [Running the Test Web Server](Running-the-Test-WebServer.md)
+Complete guide to setting up and using the Docker-based test web server, including detailed explanations of the setup and update scripts.
+
+### 6. [Testing with the Intent Receiver Application](Testing-with-Intent-Receiver.md)
+Learn how to test ImmersiveWebView's intent handling and callback functionality using Deep Link Mode and Browser Mode with the Intent Receiver test application.
+
 ## Quick Links
 
-- **Repository**: [GitHub - SimpleWebView](https://github.com/ltrudu/SimpleWebView)
+- **Repository**: [GitHub - ImmersiveWebView](https://github.com/ltrudu/ImmersiveWebView)
 - **Target Platform**: Android 10+ (API 29+)
 - **License**: Check repository for license information
 
