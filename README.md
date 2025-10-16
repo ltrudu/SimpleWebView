@@ -106,8 +106,8 @@ The application supports multiple configuration methods:
 3. **Direct Code Customization** - Modify constants in source code
 
 For detailed configuration instructions, see:
-- [Managed Configuration Guide](wiki/Managed-Configuration.md)
-- [Setup with Intent Guide](wiki/Setup-with-Intent.md)
+- [Managed Configuration Guide](Wiki/Managed-Configuration.md)
+- [Setup with Intent Guide](Wiki/Setup-with-Intent.md)
 
 ## Requirements
 
@@ -116,9 +116,9 @@ For detailed configuration instructions, see:
 
 ## Documentation Index
 
-- [**Home**](wiki/Home.md) - Overview and main documentation hub
-- [**Quickstart Guide**](wiki/Quickstart-Guide.md) - Installation and basic setup
-- [**Managed Configuration**](wiki/Managed-Configuration.md) - Enterprise configuration
-- [**Setup with Intent**](wiki/Setup-with-Intent.md) - Intent-based configuration
-- [**Running the Test Web Server**](wiki/Running-the-Test-WebServer.md) - Docker setup and usage
-- [**Testing with Intent Receiver**](wiki/Testing-with-Intent-Receiver.md) - Intent handling and callback testing
+- [**Home**](Wiki/Home.md) - Overview and main documentation hub
+- [**Quickstart Guide**](Wiki/Quickstart-Guide.md) - Installation and basic setup
+- [**Managed Configuration**](Wiki/Managed-Configuration.md) - Enterprise configuration
+- [**Setup with Intent**](Wiki/Setup-with-Intent.md) - Intent-based configuration
+- [**Running the Test Web Server**](Wiki/Running-the-Test-WebServer.md) - Docker setup and usage
+- [**Testing with Intent Receiver**](Wiki/Testing-with-Intent-Receiver.md) - Intent handling and callback testing
