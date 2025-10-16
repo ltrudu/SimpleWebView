@@ -112,16 +112,16 @@ public class ShortCutHelper {
 
         // 2. Attach the Qualified Parameters (Intent Extras)
         if(urlToOpen != null && urlToOpen.isEmpty() == false)
-            intent.putExtra(Constants.SHORTCUT_URL, urlToOpen);
+            intent.putExtra(Constants.EXTRA_URL, urlToOpen);
 
         if(zoomFactor != null && zoomFactor > 0)
-            intent.putExtra(Constants.SHORTCUT_TEXT_ZOOM, zoomFactor);
+            intent.putExtra(Constants.EXTRA_TEXTZOOM, zoomFactor);
 
         if(overrideSearchValue != null && overrideSearchValue.isEmpty() == false)
-            intent.putExtra(Constants.SHORTCUT_URL_OVERRIDE_SEARCH_VALUE, overrideSearchValue);
+            intent.putExtra(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE, overrideSearchValue);
 
         if(overrideReplaceValue != null && overrideReplaceValue.isEmpty() == false)
-            intent.putExtra(Constants.SHORTCUT_URL_OVERRIDE_REPLACE_VALUE, overrideReplaceValue);
+            intent.putExtra(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE, overrideReplaceValue);
 
         // Create shortcut icon
         Icon shortcutIcon;

@@ -23,8 +23,11 @@ public class Constants {
 
     public static final String QUERY_URL = "URL";
 
+    public static final String EXTRA_URL = "URL";
+    public static final String EXTRA_TEXTZOOM = "text_zoom";
     public static final String EXTRA_AUTOQUIT = "autoquit";
-
+    public static final String EXTRA_URL_OVERRIDE_SEARCH_VALUE =    "url_override_search";
+    public static final String EXTRA_URL_OVERRIDE_REPLACE_VALUE =   "url_override_replace";
     // Intent parameters
     public static final String DEEP_LINK_PREFIX = "/applinks/";
 

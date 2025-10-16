@@ -19,9 +19,10 @@ import java.net.URISyntaxException;
 public class WebViewFragment extends Fragment {
 
     private WebView webView;
-    private int textZoom;
-    private String SourceURLOverrideSearch = "";
-    private String SourceURLOverrideReplace = "";
+    private String url = null;
+    private Integer textZoom = null;
+    private String SourceURLOverrideSearch = null;
+    private String SourceURLOverrideReplace = null;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -33,18 +34,35 @@ public class WebViewFragment extends Fragment {
         if (savedInstanceState == null) {
             Log.d(Constants.TAG, "WebViewFragment::onCreateView::Fresh creation");
             // Check if URL was passed via arguments (from intent)
-            String urlToLoad = null;
             Bundle args = getArguments();
             if (args != null) {
                 Log.d(Constants.TAG, "WebViewFragment::onCreateView::Arguments found");
-                if (args.containsKey(Constants.QUERY_URL)) {
-                    urlToLoad = args.getString(Constants.QUERY_URL);
-                    Log.d(Constants.TAG, "WebViewFragment::onCreateView::Argument " + Constants.QUERY_URL + " found with value: " + urlToLoad);
+                if (args.containsKey(Constants.EXTRA_URL)) {
+                    url = args.getString(Constants.EXTRA_URL);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView::Argument " + Constants.EXTRA_URL + " found with value: " + url);
                 }
                 else
                 {
                     // Check if we have arguments from the shortcut
-                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: No Argument " + Constants.QUERY_URL + " found.");
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: No Argument " + Constants.EXTRA_URL + " found.");
+                }
+                if(args.containsKey(Constants.EXTRA_TEXTZOOM))
+                {
+                    textZoom = args.getInt(Constants.EXTRA_TEXTZOOM);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found TextZoom = " + String.valueOf(textZoom));
+
+                }
+                if(args.containsKey(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE))
+                {
+                    SourceURLOverrideSearch = args.getString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found SourceURLOverrideSearch = " + SourceURLOverrideSearch);
+
+                }
+                if(args.containsKey(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE))
+                {
+                    SourceURLOverrideReplace = args.getString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found SourceURLOverrideReplace = " + SourceURLOverrideReplace);
+
                 }
             }
             else
@@ -53,16 +71,19 @@ public class WebViewFragment extends Fragment {
             }
 
             // If no URL from intent, use the one from SharedPreferences
-            if (urlToLoad == null || urlToLoad.isEmpty()) {
+            if (url == null || url.isEmpty()) {
                 Log.d(Constants.TAG, "WebViewFragment::onCreateView::No url to load set, using SharedPreferences URL");
-                urlToLoad = getUrlFromSharedPreferences();
+                url = getUrlFromSharedPreferences();
             }
 
-            webView.loadUrl(getReplacedURLIfNecessary(urlToLoad));
+            setupWebView();
+            webView.loadUrl(getReplacedURLIfNecessary(url));
+        }
+        else {
+            setupWebView();
         }
 
-        textZoom = getTextZoomFromSharedPreferences();
-        setupWebView();
+
         return view;
     }
 
@@ -78,11 +99,15 @@ public class WebViewFragment extends Fragment {
         webSettings.setDisplayZoomControls(false);
 
         // Set text zoom from SharedPreferences
-        textZoom = getTextZoomFromSharedPreferences();
+        if(textZoom == null)
+            textZoom = getTextZoomFromSharedPreferences();
         webSettings.setTextZoom(textZoom);
 
-        SourceURLOverrideSearch = getUrlOverrideSearchFromSharedPreferences();
-        SourceURLOverrideReplace = getUrlOverrideReplaceFromSharedPreferences();
+        if(SourceURLOverrideSearch == null)
+            SourceURLOverrideSearch = getUrlOverrideSearchFromSharedPreferences();
+
+        if(SourceURLOverrideReplace == null)
+            SourceURLOverrideReplace = getUrlOverrideReplaceFromSharedPreferences();
 
         // Set user agent
         webSettings.setUserAgentString(webSettings.getUserAgentString());
@@ -191,7 +216,8 @@ public class WebViewFragment extends Fragment {
     }
 
     private String getReplacedURLIfNecessary(String url) {
-        if(SourceURLOverrideSearch.isEmpty() == true) {
+        if(SourceURLOverrideSearch == null || SourceURLOverrideReplace == null ||
+                SourceURLOverrideSearch.isEmpty() == true || SourceURLOverrideReplace.isEmpty() == true) {
              Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::SourceURLOverrideSearch is empty");
              return url;
          }

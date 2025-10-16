@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
         // Extract URL from intent before creating fragment
         if(intent != null) {
             Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
-            if(intent.getStringExtra(Constants.SHORTCUT_URL) == null)
+            if(intent.getStringExtra(Constants.EXTRA_URL) == null)
                 pendingUrl = extractUrlFromIntent(intent);
             else
             {
@@ -69,8 +69,29 @@ public class MainActivity extends AppCompatActivity {
             WebViewFragment webViewFragment = new WebViewFragment();
 
 
-            // Pass the URL to the fragment if available
+            if(shortCutPreferences != null) {
+                // Pass shortcut preferences
+                Bundle args = new Bundle();
+                // URL has always a value
+                args.putString(Constants.EXTRA_URL, shortCutPreferences.URL);
+                if(shortCutPreferences.TextZoom != null)
+                {
+                    args.putInt(Constants.EXTRA_TEXTZOOM, shortCutPreferences.TextZoom);
+                }
+                if(shortCutPreferences.SourceURLOverrideSearch != null)
+                {
+                    args.putString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE, shortCutPreferences.SourceURLOverrideSearch);
+                }
+                if(shortCutPreferences.SourceURLOverrideReplace != null)
+                {
+                    args.putString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE, shortCutPreferences.SourceURLOverrideReplace);
+                }
+                webViewFragment.setArguments(args);
+            }
+            else
+
             if (pendingUrl != null) {
+                // Pass the URL to the fragment if available
                 Log.d(Constants.TAG, "MainActivity::OnCreate::pendingUrl is not null, sending url to webviewfragment: " + pendingUrl);
                 Bundle args = new Bundle();
                 args.putString(Constants.QUERY_URL, pendingUrl);
@@ -109,8 +130,8 @@ public class MainActivity extends AppCompatActivity {
         shortCutPreferences = new Preferences();
 
         // Update URL if provided in intent
-        if (intent.hasExtra(Constants.SHORTCUT_URL)) {
-            shortCutPreferences.URL = intent.getStringExtra(Constants.SHORTCUT_URL);
+        if (intent.hasExtra(Constants.EXTRA_URL)) {
+            shortCutPreferences.URL = intent.getStringExtra(Constants.EXTRA_URL);
             pendingUrl = shortCutPreferences.URL;
         }
 
@@ -121,19 +142,19 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // Update text zoom if provided in intent
-        if (intent.hasExtra(Constants.SHORTCUT_TEXT_ZOOM)) {
-            int zoom = intent.getIntExtra(Constants.SHORTCUT_TEXT_ZOOM, -1);
+        if (intent.hasExtra(Constants.EXTRA_TEXTZOOM)) {
+            int zoom = intent.getIntExtra(Constants.EXTRA_TEXTZOOM, -1);
             shortCutPreferences.TextZoom = zoom != -1 ? zoom : null;
         }
 
         // Update URL override search value if provided in intent
-        if (intent.hasExtra(Constants.SHORTCUT_URL_OVERRIDE_SEARCH_VALUE)) {
-            shortCutPreferences.SourceURLOverrideSearch = intent.getStringExtra(Constants.SHORTCUT_URL_OVERRIDE_SEARCH_VALUE);
+        if (intent.hasExtra(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE)) {
+            shortCutPreferences.SourceURLOverrideSearch = intent.getStringExtra(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE);
         }
 
         // Update URL override replace value if provided in intent
-        if (intent.hasExtra(Constants.SHORTCUT_URL_OVERRIDE_REPLACE_VALUE)) {
-            shortCutPreferences.SourceURLOverrideReplace = intent.getStringExtra(Constants.SHORTCUT_URL_OVERRIDE_REPLACE_VALUE);
+        if (intent.hasExtra(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE)) {
+            shortCutPreferences.SourceURLOverrideReplace = intent.getStringExtra(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE);
         }
 
     }
@@ -173,7 +194,8 @@ public class MainActivity extends AppCompatActivity {
                 if(shortCutURL != null && shortCutURL.isEmpty() == false)
                 {
                     // This is a shortcut intent
-
+                    String url = data.getQueryParameter(Constants.SHORTCUT_URL);
+                    return url;
                 }
                 Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Intent data is null");
             }
