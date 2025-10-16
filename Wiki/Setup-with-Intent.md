@@ -5,6 +5,7 @@ Immersive WebView can be configured dynamically using Android broadcast intents.
 ## Table of Contents
 
 - [Overview](#overview)
+- [Prerequisites](#prerequisites)
 - [Receiver Details](#receiver-details)
 - [Configuration Parameters](#configuration-parameters)
   - [url (String)](#url-string)
@@ -44,6 +45,48 @@ The `SetupConfigurationReceiver` listens for broadcast intents and updates the a
 When a setup intent is received, the app will:
 1. Update SharedPreferences with the provided values
 2. Automatically restart MainActivity to apply the new configuration
+
+## Prerequisites
+
+Before using intent-based configuration, the application must be launched at least once. Due to Android security restrictions, broadcast receivers cannot receive intents if the application has never been started or if it has been force-stopped.
+
+### Initial App Launch
+
+To launch the app and immediately close MainActivity (without keeping it running), use the following ADB command:
+
+```bash
+adb shell am start -n com.zebra.immersivewebview/.MainActivity --es autoquit true
+```
+
+**What this does**:
+- Launches MainActivity with the `autoquit` parameter set to `true`
+- The activity starts and immediately closes itself
+- The app process remains alive in the background
+- Broadcast receivers are now active and ready to receive configuration intents
+
+### Why This Is Necessary
+
+Android's security model prevents apps from receiving broadcast intents in the following scenarios:
+- **Never launched**: Apps that have never been started cannot receive broadcasts
+- **Force-stopped**: Apps that have been force-stopped (via Settings or task manager) are in a "stopped state" and won't receive broadcasts
+
+**Best Practice**: Always launch the app with `autoquit=true` before sending configuration intents. This ensures:
+1. The app is registered with the Android system
+2. Broadcast receivers are enabled
+3. Configuration intents will be received successfully
+4. MainActivity doesn't stay open unnecessarily
+
+**Example workflow**:
+```bash
+# Step 1: Launch app (autoquit)
+adb shell am start -n com.zebra.immersivewebview/.MainActivity --es autoquit true
+
+# Step 2: Send configuration intent
+adb shell am broadcast -a android.app.action.IMMERSIVEWEBVIEW_SETUP_CHANGED --es url "https://www.example.com" --ei text_zoom 120
+
+# Step 3: Launch with configured settings
+adb shell am start -n com.zebra.immersivewebview/.MainActivity
+```
 
 ## Receiver Details
 

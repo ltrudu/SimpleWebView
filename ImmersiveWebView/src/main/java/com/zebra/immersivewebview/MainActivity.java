@@ -23,9 +23,23 @@ public class MainActivity extends AppCompatActivity {
 
     private Preferences shortCutPreferences = null;
 
+    public static MainActivity mainActivity = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        Intent intent = getIntent();
+        if(intent != null) {
+            Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
+
+            // Check if this was a start activity to register the broadcast receiver
+            String autoquit = intent.getStringExtra(Constants.EXTRA_AUTOQUIT);
+            if (autoquit != null && autoquit.equalsIgnoreCase("true")) {
+                finish();
+            }
+        }
+
         setContentView(R.layout.activity_main);
 
         // Check for managed configuration and update SharedPreferences
@@ -35,7 +49,6 @@ public class MainActivity extends AppCompatActivity {
         enableImmersiveMode();
 
         // Extract URL from intent before creating fragment
-        Intent intent = getIntent();
         if(intent != null) {
             Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
             if(intent.getStringExtra(Constants.SHORTCUT_URL) == null)
@@ -69,6 +82,19 @@ public class MainActivity extends AppCompatActivity {
             transaction.replace(R.id.fragment_container, webViewFragment);
             transaction.commit();
         }
+        mainActivity = this;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mainActivity = this;
+    }
+
+    @Override
+    protected void onPause() {
+        mainActivity = null;
+        super.onPause();
     }
 
     @Override

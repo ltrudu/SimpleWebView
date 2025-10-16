@@ -23,6 +23,8 @@ public class Constants {
 
     public static final String QUERY_URL = "URL";
 
+    public static final String EXTRA_AUTOQUIT = "autoquit";
+
     // Intent parameters
     public static final String DEEP_LINK_PREFIX = "/applinks/";
 
