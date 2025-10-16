@@ -2,6 +2,50 @@
 
 This guide explains how to test ImmersiveWebView's intent handling and callback functionality using an Intent Receiver test application. The test setup demonstrates bidirectional communication between ImmersiveWebView and another Android application.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [About the Intent Receiver Test Application](#about-the-intent-receiver-test-application)
+  - [Purpose](#purpose)
+  - [Registered Intent Schemes](#registered-intent-schemes)
+  - [How the App Processes Intents](#how-the-app-processes-intents)
+  - [Intent Processing Examples](#intent-processing-examples)
+  - [Key Features Summary](#key-features-summary)
+- [Prerequisites](#prerequisites)
+- [Initial Setup: Update IP Addresses](#initial-setup-update-ip-addresses)
+  - [Automatic Update (Recommended)](#automatic-update-recommended)
+  - [Manual Update](#manual-update)
+  - [Automatic Update During Setup](#automatic-update-during-setup)
+- [Updating IP Addresses with update-ip.bat](#updating-ip-addresses-with-update-ipbat)
+  - [What the Script Does](#what-the-script-does)
+  - [How to Use](#how-to-use)
+  - [What Gets Updated](#what-gets-updated)
+  - [Virtual Adapter Filtering](#virtual-adapter-filtering)
+  - [Troubleshooting the Script](#troubleshooting-the-script)
+  - [Script Output Example](#script-output-example)
+  - [When to Run the Script](#when-to-run-the-script)
+  - [Integration with Other Scripts](#integration-with-other-scripts)
+- [Mode 1: Deep Link Mode](#mode-1-deep-link-mode)
+  - [How It Works](#how-it-works)
+  - [Configuration](#configuration)
+  - [Testing Deep Link Mode](#testing-deep-link-mode)
+  - [Deep Link URL Structure](#deep-link-url-structure)
+- [Mode 2: Browser Mode](#mode-2-browser-mode)
+  - [How It Works](#how-it-works-1)
+  - [Configuration](#configuration-1)
+  - [Testing Browser Mode - Direct URL Callback](#testing-browser-mode---direct-url-callback)
+  - [Testing Browser Mode - With URL Override](#testing-browser-mode---with-url-override)
+- [Test Buttons Reference](#test-buttons-reference)
+- [Troubleshooting](#troubleshooting)
+- [Advanced Testing](#advanced-testing)
+  - [Testing on Android Emulator](#testing-on-android-emulator)
+  - [Testing on Physical Device](#testing-on-physical-device)
+  - [Custom Port Configuration](#custom-port-configuration)
+- [Summary](#summary)
+- [Related Documentation](#related-documentation)
+
+---
+
 ## Overview
 
 ImmersiveWebView can exchange data with other Android applications through two main modes:
@@ -239,6 +283,172 @@ ifconfig
 ### Automatic Update During Setup
 
 The `setup-docker.bat` script automatically calls `update-ip.bat` during the Docker container setup process, so your IP addresses are updated whenever you rebuild the container.
+
+---
+
+## Updating IP Addresses with update-ip.bat
+
+The `update-ip.bat` script is a powerful utility that automates the process of updating IP addresses in your test pages. Understanding how this script works will help you maintain your testing environment efficiently.
+
+### What the Script Does
+
+The `update-ip.bat` script performs the following operations:
+
+1. **Detects Local IP Address**
+   - Scans network adapters for physical connections (Ethernet or Wi-Fi)
+   - **Filters out virtual adapters** and VPN tunnels (NordLynx, WireGuard, OpenVPN, etc.)
+   - Excludes loopback (127.x.x.x) and APIPA (169.254.x.x) addresses
+   - Prioritizes 192.168.x.x range, falls back to 10.x.x.x if needed
+
+2. **Updates testpage.html**
+   - Replaces IP addresses in two specific patterns:
+     - `applinks/?URL=http://[IP]:port/testpage2.html` - Deep link callbacks
+     - `CALLBACK_APP_URL=http://[IP]:port/testpage2.html` - Direct HTTP callbacks
+   - **Preserves** `www.immersivewebview.com` URLs (used for URL override testing)
+   - Maintains port numbers during replacement
+
+3. **Adds Cache-Busting Comment**
+   - Appends a timestamped HTML comment to force browser cache refresh
+   - Example: `<!-- Cache bust: 16/10/2025 13:14:32,05 -->`
+
+4. **Updates Docker Container** (if running)
+   - Checks if the ImmersiveWebView container is active
+   - Copies the updated file directly into the running container
+   - Skips update if container is not running (shows informative message)
+
+### How to Use
+
+**Standalone Execution**:
+```bash
+cd Docker
+update-ip.bat
+```
+
+**Silent Mode** (used by other scripts):
+```bash
+update-ip.bat silent
+```
+
+Silent mode suppresses user prompts and verbose output, making it suitable for automation.
+
+### What Gets Updated
+
+✅ **Will be updated**:
+```html
+<!-- Button 2: Send URI Intent with Callback QUERY -->
+CALLBACK_APP_URL=intent://www.immersivewebview.com/applinks/?URL=http://192.168.1.188:4000/testpage2.html
+                                                                    ↑ IP updated here
+
+<!-- Button 3: Send URI Intent with Callback URI -->
+CALLBACK_APP_URL=http://192.168.1.188:4000/testpage2.html
+                       ↑ IP updated here
+```
+
+❌ **Will NOT be updated** (preserved for URL override testing):
+```html
+<!-- Button 4: Send URI Intent with Callback URI (Need Override Setup) -->
+CALLBACK_APP_URL=http://www.immersivewebview.com/testpage2.html
+                       ↑ Domain name preserved
+```
+
+### Virtual Adapter Filtering
+
+The script **automatically filters out** these types of network adapters:
+- **VPN Tunnels**: NordLynx, WireGuard, OpenVPN, Cisco VPN
+- **Virtual Adapters**: Hyper-V, VMware, VirtualBox, TAP adapters
+- **Container Networks**: Docker, WSL (Windows Subsystem for Linux)
+- **Tunnel Interfaces**: Generic tunnel adapters
+
+This ensures that only your **physical network IP address** (Ethernet or Wi-Fi) is detected, preventing issues where VPN or virtual adapter IPs would break local network connectivity.
+
+### Troubleshooting the Script
+
+**Issue: "Could not detect local IP address"**
+
+**Causes**:
+- Not connected to any physical network (Ethernet or Wi-Fi)
+- Only VPN connection active (script filters these out)
+- Network adapter name doesn't match expected patterns
+
+**Solutions**:
+1. Connect to a physical network (Ethernet or Wi-Fi)
+2. Temporarily disconnect VPN during IP update
+3. Manually find your IP:
+   ```bash
+   ipconfig
+   ```
+   Look for IPv4 Address under "Ethernet adapter" or "Wireless LAN adapter Wi-Fi"
+
+**Issue: Browser shows old IP addresses**
+
+**Cause**: Browser cache hasn't been refreshed
+
+**Solutions**:
+1. Hard refresh the page: **Ctrl+Shift+R** (Windows/Linux) or **Cmd+Shift+R** (Mac)
+2. Clear browser cache entirely
+3. Open page in incognito/private mode
+
+**Issue: Docker container not updated**
+
+**Cause**: Container not running when script executed
+
+**Solution**:
+1. Check if container is running:
+   ```bash
+   docker ps
+   ```
+2. If not running, start it:
+   ```bash
+   cd Docker
+   setup-docker.bat
+   ```
+
+### Script Output Example
+
+**Standalone Mode**:
+```
+Updating IP address in testpage.html...
+Detected IP address: 192.168.1.150
+
+Updating Docker container...
+Docker container updated successfully.
+
+===================================
+  IP Address Updated Successfully!
+===================================
+
+Updated IP address to: 192.168.1.150
+File: WebSite\testpage.html
+
+The test page is now ready to use with your local network.
+
+IMPORTANT: Clear your browser cache or use Ctrl+Shift+R to force refresh.
+```
+
+**Silent Mode** (called by setup-docker.bat):
+```
+Updated test page IP to: 192.168.1.150
+Docker container updated successfully.
+```
+
+### When to Run the Script
+
+You should run `update-ip.bat` when:
+
+1. **Your IP address changes** (DHCP reassignment, network switch)
+2. **Setting up a new testing environment**
+3. **Switching between Ethernet and Wi-Fi**
+4. **After disconnecting from VPN** to get your real local IP
+5. **Before starting a new testing session** to ensure IPs are current
+
+### Integration with Other Scripts
+
+The `update-ip.bat` script is automatically called by:
+
+- **setup-docker.bat**: Runs during initial Docker container setup
+- Can be called manually at any time for IP updates
+
+The script is designed to be **idempotent** - you can run it multiple times safely without side effects.
 
 ---
 

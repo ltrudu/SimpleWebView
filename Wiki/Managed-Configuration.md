@@ -2,6 +2,37 @@
 
 Immersive WebView supports Android's Managed Configuration (also known as App Restrictions or App Configuration) feature, which allows enterprise administrators to remotely configure the application through EMM/MDM systems.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Configuration Parameters](#configuration-parameters)
+  - [url (String)](#url-string)
+  - [text_zoom (Integer)](#text_zoom-integer)
+  - [url_override_search (String)](#url_override_search-string)
+  - [url_override_replace (String)](#url_override_replace-string)
+- [Configuration Example Scenarios](#configuration-example-scenarios)
+  - [Scenario 1: Basic Kiosk Setup](#scenario-1-basic-kiosk-setup)
+  - [Scenario 2: Digital Signage with Large Text](#scenario-2-digital-signage-with-large-text)
+  - [Scenario 3: Local Network with DNS Override](#scenario-3-local-network-with-dns-override)
+  - [Scenario 4: Development/Testing Environment](#scenario-4-developmenttesting-environment)
+- [EMM/MDM Configuration](#emmmdm-configuration)
+  - [Step 1: Add the App to Your EMM Console](#step-1-add-the-app-to-your-emm-console)
+  - [Step 2: Define Configuration Schema](#step-2-define-configuration-schema)
+  - [Step 3: Assign Configuration to Devices](#step-3-assign-configuration-to-devices)
+  - [Step 4: Verify Configuration](#step-4-verify-configuration)
+- [Testing Managed Configuration](#testing-managed-configuration)
+  - [Set Restrictions via ADB](#set-restrictions-via-adb)
+- [Implementation Details](#implementation-details)
+  - [Receiver Class](#receiver-class)
+  - [Constants](#constants)
+- [Troubleshooting](#troubleshooting)
+  - [Configuration Not Applied](#configuration-not-applied)
+  - [URL Override Not Working](#url-override-not-working)
+  - [App Restarting Unexpectedly](#app-restarting-unexpectedly)
+- [Best Practices](#best-practices)
+- [Related Documentation](#related-documentation)
+- [Support](#support)
+
 ## Overview
 
 Managed Configuration enables IT administrators to:

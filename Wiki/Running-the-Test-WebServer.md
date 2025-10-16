@@ -2,6 +2,42 @@
 
 This guide explains how to set up and run the Docker-based test web server included with Immersive WebView. The test server is useful for local development, testing, and demonstrating the app's capabilities without requiring internet connectivity.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Prerequisites](#prerequisites)
+  - [Required Software](#required-software)
+  - [Verify Docker Installation](#verify-docker-installation)
+- [Project Structure](#project-structure)
+- [Configuration Files](#configuration-files)
+  - [.env File](#env-file)
+  - [Dockerfile](#dockerfile)
+  - [docker-compose.yml](#docker-composeyml)
+- [Setup Methods](#setup-methods)
+  - [Method 1: Using setup-docker.bat (Windows - Recommended)](#method-1-using-setup-dockerbat-windows---recommended)
+  - [Method 2: Using docker-compose (Cross-Platform)](#method-2-using-docker-compose-cross-platform)
+  - [Method 3: Manual Docker Commands](#method-3-manual-docker-commands)
+- [Updating Web Content](#updating-web-content)
+  - [Method 1: Using update-docker.bat (Windows - Recommended)](#method-1-using-update-dockerbat-windows---recommended)
+  - [Method 2: Direct File Editing (When Using Volume Mount)](#method-2-direct-file-editing-when-using-volume-mount)
+  - [Method 3: Docker CP Command (Manual)](#method-3-docker-cp-command-manual)
+- [Accessing the Test Server](#accessing-the-test-server)
+  - [From Your Computer](#from-your-computer)
+  - [From Android Emulator](#from-android-emulator)
+  - [From Physical Android Device](#from-physical-android-device)
+- [Managing the Container](#managing-the-container)
+- [Troubleshooting](#troubleshooting)
+- [Customizing the Web Server](#customizing-the-web-server)
+  - [Changing the Port](#changing-the-port)
+  - [Adding New Pages](#adding-new-pages)
+  - [Adding Images and Assets](#adding-images-and-assets)
+  - [Configuring Apache](#configuring-apache)
+- [Best Practices](#best-practices)
+- [Related Documentation](#related-documentation)
+- [Summary](#summary)
+
+---
+
 ## Overview
 
 The test web server is a lightweight Apache HTTP server running in a Docker container. It serves static HTML content from the `Docker/WebSite` directory and is designed for easy setup and updates.

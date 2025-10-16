@@ -2,6 +2,32 @@
 
 This guide will help you get started with Immersive WebView quickly, from installation to testing with the included Docker web server.
 
+## Table of Contents
+
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+  - [Method 1: Build from Source](#method-1-build-from-source)
+  - [Method 2: Install Pre-built APK](#method-2-install-pre-built-apk)
+- [First Launch](#first-launch)
+- [Using the Docker Test Server](#using-the-docker-test-server)
+  - [Quick Docker Setup](#quick-docker-setup)
+  - [Quick Access URLs](#quick-access-urls)
+  - [Updating Content](#updating-content)
+  - [Need Help?](#need-help)
+- [Configuring the App to Use Your Test Server](#configuring-the-app-to-use-your-test-server)
+  - [Method 1: Using ADB Intent (Temporary)](#method-1-using-adb-intent-temporary)
+  - [Method 2: Using Setup Intent (Persistent)](#method-2-using-setup-intent-persistent)
+- [Testing Key Features](#testing-key-features)
+  - [Test Intent Schemes](#test-intent-schemes)
+  - [Test as Default Browser](#test-as-default-browser)
+  - [Test Custom Links](#test-custom-links)
+- [Troubleshooting](#troubleshooting)
+  - [App Not Loading Content](#app-not-loading-content)
+  - [Cannot Connect to Docker Server from Device](#cannot-connect-to-docker-server-from-device)
+  - [App Crashes on Launch](#app-crashes-on-launch)
+- [Next Steps](#next-steps)
+- [Support](#support)
+
 ## Prerequisites
 
 - **Android Device or Emulator** running Android 10 (API 29) or higher

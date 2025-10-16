@@ -2,6 +2,51 @@
 
 Immersive WebView includes a powerful feature that allows you to dynamically create home screen shortcuts via broadcast intents. Each shortcut can have its own URL, text zoom, URL override settings, labels, and custom icon.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Receiver Details](#receiver-details)
+- [Shortcut Parameters](#shortcut-parameters)
+  - [shortcut_url (String)](#shortcut_url-string)
+  - [shortcut_short_label (String)](#shortcut_short_label-string)
+  - [shortcut_long_label (String)](#shortcut_long_label-string)
+  - [shortcut_icon_path (String)](#shortcut_icon_path-string)
+  - [shortcut_text_zoom (Integer)](#shortcut_text_zoom-integer)
+  - [shortcut_url_override_search (String)](#shortcut_url_override_search-string)
+  - [shortcut_url_override_replace (String)](#shortcut_url_override_replace-string)
+- [ADB Command Examples](#adb-command-examples)
+  - [Basic Shortcut Creation](#basic-shortcut-creation)
+  - [Shortcut with Custom Icon](#shortcut-with-custom-icon)
+  - [Shortcut with URL Override](#shortcut-with-url-override)
+  - [Complete Shortcut with All Options](#complete-shortcut-with-all-options)
+- [Real-World Use Cases](#real-world-use-cases)
+  - [Use Case 1: Multiple Department Dashboards](#use-case-1-multiple-department-dashboards)
+  - [Use Case 2: Warehouse Application with Large Text](#use-case-2-warehouse-application-with-large-text)
+  - [Use Case 3: Development vs. Production Environments](#use-case-3-development-vs-production-environments)
+  - [Use Case 4: Kiosk with Multiple Applications](#use-case-4-kiosk-with-multiple-applications)
+  - [Use Case 5: Batch Shortcut Deployment](#use-case-5-batch-shortcut-deployment)
+- [Programmatic Usage (Android App)](#programmatic-usage-android-app)
+  - [Java Example](#java-example)
+  - [Kotlin Example](#kotlin-example)
+- [Custom Icons Guidelines](#custom-icons-guidelines)
+  - [Icon Specifications](#icon-specifications)
+  - [Recommended Icon Locations](#recommended-icon-locations)
+  - [Preparing Icons](#preparing-icons)
+  - [Icon Design Tips](#icon-design-tips)
+- [Shortcut Management](#shortcut-management)
+  - [Viewing Created Shortcuts](#viewing-created-shortcuts)
+  - [Removing Shortcuts](#removing-shortcuts)
+  - [Updating Shortcuts](#updating-shortcuts)
+- [Troubleshooting](#troubleshooting)
+  - [Shortcut Not Created](#shortcut-not-created)
+  - [Custom Icon Not Showing](#custom-icon-not-showing)
+  - [Shortcut Opens Wrong URL](#shortcut-opens-wrong-url)
+  - [Multiple Duplicate Shortcuts](#multiple-duplicate-shortcuts)
+- [Best Practices](#best-practices)
+- [Implementation Reference](#implementation-reference)
+- [Related Documentation](#related-documentation)
+- [Support](#support)
+
 ## Overview
 
 The `ShortcutCreatorReceiver` listens for broadcast intents and creates home screen shortcuts with custom configurations. This is useful for:

@@ -2,6 +2,41 @@
 
 Immersive WebView can be configured dynamically using Android broadcast intents. This provides an alternative to Managed Configuration and is useful for scripting, automation, or integration with other applications.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Receiver Details](#receiver-details)
+- [Configuration Parameters](#configuration-parameters)
+  - [url (String)](#url-string)
+  - [text_zoom (Integer)](#text_zoom-integer)
+  - [url_override_search (String)](#url_override_search-string)
+  - [url_override_replace (String)](#url_override_replace-string)
+- [ADB Command Examples](#adb-command-examples)
+  - [Basic Setup Commands](#basic-setup-commands)
+  - [Combined Configuration Commands](#combined-configuration-commands)
+- [Real-World Use Cases](#real-world-use-cases)
+  - [Use Case 1: Kiosk Mode Setup](#use-case-1-kiosk-mode-setup)
+  - [Use Case 2: Digital Signage with Large Text](#use-case-2-digital-signage-with-large-text)
+  - [Use Case 3: Private Network with DNS Override](#use-case-3-private-network-with-dns-override)
+  - [Use Case 4: Development Environment Switching](#use-case-4-development-environment-switching)
+  - [Use Case 5: Batch Device Configuration](#use-case-5-batch-device-configuration)
+- [Programmatic Usage (Android App)](#programmatic-usage-android-app)
+  - [Java Example](#java-example)
+  - [Kotlin Example](#kotlin-example)
+- [Verifying Configuration](#verifying-configuration)
+  - [Check SharedPreferences](#check-sharedpreferences)
+  - [Check App Logs](#check-app-logs)
+- [Troubleshooting](#troubleshooting)
+  - [Intent Not Received](#intent-not-received)
+  - [Configuration Not Persisting](#configuration-not-persisting)
+  - [App Doesn't Restart Automatically](#app-doesnt-restart-automatically)
+  - [URL Override Not Working](#url-override-not-working)
+- [Comparison: Setup Intent vs. Managed Configuration](#comparison-setup-intent-vs-managed-configuration)
+- [Best Practices](#best-practices)
+- [Related Documentation](#related-documentation)
+- [Implementation Reference](#implementation-reference)
+- [Support](#support)
+
 ## Overview
 
 The `SetupConfigurationReceiver` listens for broadcast intents and updates the app's configuration based on the provided parameters. Unlike temporary intent launches, these settings are **persistent** and saved to SharedPreferences.
