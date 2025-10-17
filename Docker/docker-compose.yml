@@ -1,10 +1,10 @@
 version: '3.8'
 
 services:
-  simple_webview_test:
+  immersive_webview_test:
     build: .
-    image: simple_webview_test
-    container_name: simple_webview_test
+    image: immersive_webview_test
+    container_name: ImmersiveWebView
     environment:
       - PORT=${SERVER_PORT:-4000}
     ports:

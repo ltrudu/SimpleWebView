@@ -1,5 +1,5 @@
 @echo off
-echo Updating Simple WebView Test website content...
+echo Updating ImmersiveWebView Test website content...
 
 REM Check if Docker is running
 docker --version >nul 2>&1
@@ -11,9 +11,9 @@ if %ERRORLEVEL% neq 0 (
 )
 
 REM Check if container exists and is running
-docker ps --filter "name=SimpleWebView" --filter "status=running" | findstr SimpleWebView >nul
+docker ps --filter "name=ImmersiveWebView" --filter "status=running" | findstr ImmersiveWebView >nul
 if %ERRORLEVEL% neq 0 (
-    echo ERROR: Container 'SimpleWebView' is not running!
+    echo ERROR: Container 'ImmersiveWebView' is not running!
     echo Please run setup-docker.bat first to start the container.
     pause
     exit /b 1
@@ -22,7 +22,7 @@ if %ERRORLEVEL% neq 0 (
 echo Container is running. Updating website content...
 
 REM Copy updated files from WebSite folder to running container
-docker cp WebSite/. SimpleWebView:/usr/local/apache2/htdocs/
+docker cp WebSite/. ImmersiveWebView:/usr/local/apache2/htdocs/
 
 if %ERRORLEVEL% equ 0 (
     echo.

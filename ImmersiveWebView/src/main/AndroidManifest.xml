@@ -47,7 +47,7 @@
             </intent-filter>
             
 
-            <!-- Intent filter for HTTP/HTTPS schemes with hostname to open specific host names
+            <!-- Intent filter for HTTP/HTTPS schemes with host value to open specific host names
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -72,6 +72,33 @@
                 android:pathPrefix="/applinks/" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".ManagedConfigurationReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.APPLICATION_RESTRICTIONS_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".SetupConfigurationReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.IMMERSIVEWEBVIEW_SETUP" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ShortCutCreatorReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.IMMERSIVEWEBVIEW_SHORTCUT_CREATOR_CALLED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

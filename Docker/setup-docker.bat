@@ -1,5 +1,5 @@
 @echo off
-echo Setting up SimpleWebView Docker container...
+echo Setting up ImmersiveWebView Docker container...
 
 REM Check if Docker is running
 docker --version >nul 2>&1
@@ -18,18 +18,21 @@ for /f "tokens=2 delims==" %%a in ('findstr SERVER_PORT .env 2^>nul') do set POR
 
 echo Using port: %PORT%
 
+REM Update IP address in testpage.html
+call update-ip.bat silent
+
 REM Stop and remove existing container if it exists
 echo Stopping existing container if running...
-docker stop SimpleWebView >nul 2>&1
-docker rm SimpleWebView >nul 2>&1
+docker stop ImmersiveWebView >nul 2>&1
+docker rm ImmersiveWebView >nul 2>&1
 
 REM Remove existing image if it exists to force rebuild
 echo Removing existing image to force rebuild...
-docker rmi simple_webview_test >nul 2>&1
+docker rmi immersive_webview_test >nul 2>&1
 
 REM Build the Docker image
 echo Building Docker image...
-docker build -t simple_webview_test .
+docker build -t immersive_webview_test .
 
 if %ERRORLEVEL% neq 0 (
     echo ERROR: Failed to build Docker image!
@@ -39,17 +42,17 @@ if %ERRORLEVEL% neq 0 (
 
 REM Run the container
 echo Starting container...
-docker run -d --name SimpleWebView -p %PORT%:%PORT% -e PORT=%PORT% -v "%CD%\WebSite:/usr/local/apache2/htdocs" --restart unless-stopped simple_webview_test
+docker run -d --name ImmersiveWebView -p %PORT%:%PORT% -e PORT=%PORT% -v "%CD%\WebSite:/usr/local/apache2/htdocs" --restart unless-stopped immersive_webview_test
 
 REM Wait a moment for container to start
 timeout /t 3 /nobreak >nul
 
 REM Check if container is running
-docker ps --filter "name=SimpleWebView" --filter "status=running" | findstr SimpleWebView >nul
+docker ps --filter "name=ImmersiveWebView" --filter "status=running" | findstr ImmersiveWebView >nul
 if %ERRORLEVEL% neq 0 (
     echo WARNING: Container may not be running properly!
     echo Checking logs:
-    docker logs SimpleWebView
+    docker logs ImmersiveWebView
     echo.
 )
 
@@ -62,13 +65,13 @@ if %ERRORLEVEL% equ 0 (
     echo Your website is now running at:
     echo   http://localhost:%PORT%
     echo.
-    echo Container name: SimpleWebView
+    echo Container name: ImmersiveWebView
     echo.
     echo Useful commands:
-    echo   Stop container:    docker stop SimpleWebView
-    echo   Start container:   docker start SimpleWebView
-    echo   Remove container:  docker rm SimpleWebView
-    echo   View logs:         docker logs SimpleWebView
+    echo   Stop container:    docker stop ImmersiveWebView
+    echo   Start container:   docker start ImmersiveWebView
+    echo   Remove container:  docker rm ImmersiveWebView
+    echo   View logs:         docker logs ImmersiveWebView
     echo   Update content:    run update-docker.bat
     echo.
 ) else (
