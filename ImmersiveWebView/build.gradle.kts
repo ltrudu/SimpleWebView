@@ -28,7 +28,24 @@ android {
                 "proguard-rules.pro"
             )
         }
+        debug {
+            // Optional: configure debug build type
+        }
     }
+
+    // Configure APK output naming
+    applicationVariants.all {
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            val versionName = defaultConfig.versionName
+            val versionCode = defaultConfig.versionCode
+            val buildType = buildType.name
+
+            // Format: ImmersiveWebView-v1.8-release.apk or ImmersiveWebView-v1.8-debug.apk
+            output.outputFileName = "ImmersiveWebView-v${versionName}-${buildType}.apk"
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
