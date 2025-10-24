@@ -9,7 +9,6 @@ public class MainApplication extends Application {
 
     private ManagedConfigurationReceiver managedConfigurationReceiver;
     private SetupConfigurationReceiver setupConfigurationReceiver;
-    private ShortCutCreatorReceiver shortCutCreatorReceiver;
 
     @Override
     public void onCreate() {
@@ -29,12 +28,7 @@ public class MainApplication extends Application {
 
         ContextCompat.registerReceiver(this, setupConfigurationReceiver, setupFilter, ContextCompat.RECEIVER_EXPORTED);
 
-        shortCutCreatorReceiver = new ShortCutCreatorReceiver();
-        IntentFilter shortcutFilter = new IntentFilter();
-        shortcutFilter.addAction(Constants.SHORTCUT_RECEIVER_ACTION);
-
-        ContextCompat.registerReceiver(this, shortCutCreatorReceiver, shortcutFilter, ContextCompat.RECEIVER_EXPORTED);
-    }
+   }
 
     @Override
     public void onTerminate() {
@@ -53,14 +47,6 @@ public class MainApplication extends Application {
         if (setupConfigurationReceiver != null) {
             try {
                 unregisterReceiver(setupConfigurationReceiver);
-            } catch (IllegalArgumentException e) {
-                // Receiver was already unregistered, ignore
-            }
-        }
-        // Unregister the receiver when app terminates
-        if (shortCutCreatorReceiver != null) {
-            try {
-                unregisterReceiver(shortCutCreatorReceiver);
             } catch (IllegalArgumentException e) {
                 // Receiver was already unregistered, ignore
             }

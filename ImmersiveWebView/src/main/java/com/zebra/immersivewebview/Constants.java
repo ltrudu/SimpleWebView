@@ -23,8 +23,12 @@ public class Constants {
 
 
     public static final String QUERY_URL = "URL";
+    public static final String QUERY_TEXTZOOM = "TEXTZOOM";
+    public static final String QUERY_URL_OVERRIDE_SEARCH_VALUE = "URL_OVERRIDE_SEARCH_VALUE";
+    public static final String QUERY_URL_OVERRIDE_REPLACE_VALUE = "URL_OVERRIDE_REPLACE_VALUE";
 
     public static final String EXTRA_URL = "URL";
+    public static final String EXTRA_URL_LC = "url";
     public static final String EXTRA_TEXTZOOM = "text_zoom";
     public static final String EXTRA_AUTOQUIT = "autoquit";
     public static final String EXTRA_URL_OVERRIDE_SEARCH_VALUE =    "url_override_search";
@@ -35,18 +39,4 @@ public class Constants {
     // Broadcast Receivers Constants
     public static final String MANAGED_CONFIGURATION_RECEIVER_ACTION = "android.app.action.APPLICATION_RESTRICTIONS_CHANGED";
     public static final String SETUP_RECEIVER_ACTION = "android.app.action.IMMERSIVEWEBVIEW_SETUP_CHANGED";
-    public static final String SHORTCUT_RECEIVER_ACTION = "android.app.action.IMMERSIVEWEBVIEW_SHORTCUT_CREATOR_CALLED";
-
-    // Shortcut receiver parameters
-    public static final String SHORTCUT_URL = "shortcut_url";
-    public static final String SHORTCUT_ICON_PATH = "shortcut_icon_path";
-    public static final String SHORTCUT_TEXT_ZOOM = "shortcut_text_zoom";
-    public static final String SHORTCUT_SHORT_LABEL = "shortcut_short_label";
-    public static final String SHORTCUT_LONG_LABEL = "shortcut_long_label";
-    public static final String SHORTCUT_URL_OVERRIDE_SEARCH_VALUE = "shortcut_url_override_search";
-    public static final String SHORTCUT_URL_OVERRIDE_REPLACE_VALUE = "shortcut_url_override_replace";
-
-
-
-
 }
