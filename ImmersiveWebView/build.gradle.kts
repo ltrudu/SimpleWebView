@@ -7,7 +7,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.zebra.immersivewebview.printemps"
+        applicationId = "com.zebra.immersivewebview"
         minSdk = 29
         targetSdk = 36
         versionCode = 8
@@ -15,7 +15,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    // buildFeatures block (for enabling AIDL and BuildConfig)
+    // buildFeatures block (for BuildConfig)
     buildFeatures {
         buildConfig = true
     }
