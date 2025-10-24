@@ -19,7 +19,7 @@ public class Constants {
     public static final String DEFAULT_URL_OVERRIDE_REPLACE_VALUE = "pos.prprod.adeiz.com";
     //public static final String DEFAULT_URL_OVERRIDE_REPLACE_VALUE = "";
     //public static final String DEFAULT_URL_OVERRIDE_REPLACE_VALUE = "192.168.1.188:4000";
-    public static final String SHARED_PREFERENCES_URL_OVERRIDE_RELACE_VALUE = "url_override_replace";
+    public static final String SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE = "url_override_replace";
 
 
     public static final String QUERY_URL = "URL";

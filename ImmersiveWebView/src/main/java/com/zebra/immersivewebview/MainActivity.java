@@ -31,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        ContextInfoLogger.logContext(this);
+
         Intent intent = getIntent();
         if(intent != null) {
             Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
@@ -124,17 +126,23 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         mainActivity = this;
+        Log.i(Constants.TAG, "MainActivity::OnResume()");
+        ContextInfoLogger.logContext(this);
     }
 
     @Override
     protected void onPause() {
         mainActivity = null;
+        Log.i(Constants.TAG, "MainActivity::onPause()");
+        ContextInfoLogger.logContext(this);
         super.onPause();
     }
 
     @Override
     public void onNewIntent(@NonNull Intent intent, @NonNull ComponentCaller caller) {
         super.onNewIntent(intent, caller);
+        Log.i(Constants.TAG, "MainActivity::onNewIntent()");
+        ContextInfoLogger.logContext(this);
         setIntent(intent);
         handleIntent(intent);
     }

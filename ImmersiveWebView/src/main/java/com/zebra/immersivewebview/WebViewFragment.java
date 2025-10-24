@@ -23,6 +23,9 @@ public class WebViewFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        Log.i(Constants.TAG, "WebViewFragment::onCreateView");
+        ContextInfoLogger.logContext(this.getContext());
+
         View view = inflater.inflate(R.layout.fragment_webview, container, false);
 
         webView = view.findViewById(R.id.webview);
@@ -138,6 +141,7 @@ public class WebViewFragment extends Fragment {
     @Override
     public void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
+        Log.i(Constants.TAG, "WebViewFragment::onSaveInstanceState");
         // Save the WebView state to handle orientation changes
         if (webView != null) {
             webView.saveState(outState);
@@ -147,6 +151,7 @@ public class WebViewFragment extends Fragment {
     @Override
     public void onViewStateRestored(Bundle savedInstanceState) {
         super.onViewStateRestored(savedInstanceState);
+        Log.i(Constants.TAG, "WebViewFragment::onViewStateRestored");
         // Restore the WebView state after orientation change
         if (savedInstanceState != null && webView != null) {
             webView.restoreState(savedInstanceState);
@@ -156,6 +161,7 @@ public class WebViewFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
+        Log.i(Constants.TAG, "WebViewFragment::onPause");
         if (webView != null) {
             webView.onPause();
         }
@@ -164,6 +170,7 @@ public class WebViewFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        Log.i(Constants.TAG, "WebViewFragment::onResume");
         if (webView != null) {
             webView.onResume();
         }
@@ -171,6 +178,7 @@ public class WebViewFragment extends Fragment {
 
     @Override
     public void onDestroy() {
+        Log.i(Constants.TAG, "WebViewFragment::onDestroy");
         if (webView != null) {
             webView.destroy();
         }
@@ -182,6 +190,7 @@ public class WebViewFragment extends Fragment {
      * @param url The URL to load
      */
     public void loadUrl(String url) {
+        Log.i(Constants.TAG, "WebViewFragment::loadUrl = " + url);
         if (webView != null && url != null && !url.isEmpty()) {
             webView.loadUrl(getReplacedURLIfNecessary(url));
         }
@@ -189,6 +198,7 @@ public class WebViewFragment extends Fragment {
 
     public void setTextZoom(Integer textZoom)
     {
+        Log.i(Constants.TAG, "WebViewFragment::setTextZoom = " + (textZoom == null ? "null" : String.valueOf(textZoom)));
         if(textZoom != null) {
             settings.TextZoom = textZoom;
             WebSettings webSettings = webView.getSettings();
@@ -198,15 +208,18 @@ public class WebViewFragment extends Fragment {
 
     public void setSourceURLOverrideSearch(String SourceURLOverrideSearch)
     {
+        Log.i(Constants.TAG, "WebViewFragment::SourceURLOverrideSearch = " + SourceURLOverrideSearch);
         settings.SourceURLOverrideSearch = SourceURLOverrideSearch;
     }
 
     public void setSourceURLOverrideReplace(String SourceURLOverrideReplace)
     {
+        Log.i(Constants.TAG, "WebViewFragment::SourceURLOverrideReplace = " + SourceURLOverrideReplace);
         settings.SourceURLOverrideReplace = SourceURLOverrideReplace;
     }
 
     private String getReplacedURLIfNecessary(String url) {
+        Log.i(Constants.TAG, "WebViewFragment::getReplacedURLIfNecessary Url = " + url);
         if(settings == null || settings.SourceURLOverrideSearch == null || settings.SourceURLOverrideReplace == null ||
                 settings.SourceURLOverrideSearch.isEmpty() == true || settings.SourceURLOverrideReplace.isEmpty() == true) {
              Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::SourceURLOverrideSearch is empty");
