@@ -190,9 +190,20 @@ public class WebViewFragment extends Fragment {
     public void setTextZoom(Integer textZoom)
     {
         if(textZoom != null) {
+            settings.TextZoom = textZoom;
             WebSettings webSettings = webView.getSettings();
-            webSettings.setTextZoom(textZoom);
+            webSettings.setTextZoom(settings.TextZoom);
         }
+    }
+
+    public void setSourceURLOverrideSearch(String SourceURLOverrideSearch)
+    {
+        settings.SourceURLOverrideSearch = SourceURLOverrideSearch;
+    }
+
+    public void setSourceURLOverrideReplace(String SourceURLOverrideReplace)
+    {
+        settings.SourceURLOverrideReplace = SourceURLOverrideReplace;
     }
 
     private String getReplacedURLIfNecessary(String url) {
