@@ -2,9 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
     <application
         android:name=".MainApplication"
         android:allowBackup="true"
@@ -24,30 +21,36 @@
             android:screenOrientation="unspecified">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
             <!-- Intent filter for custom intent scheme -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="intent"
+
+                <data
                     android:host="www.immersivewebview.com"
-                    android:pathPrefix="/applinks/" />
+                    android:pathPrefix="/applinks/"
+                    android:scheme="intent" />
             </intent-filter>
 
             <!-- Intent filter for HTTP/HTTPS schemes to make it Default Browser Capable -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http"/>
-                <data android:scheme="https"/>
-            </intent-filter>
-            
 
-            <!-- Intent filter for HTTP/HTTPS schemes with host value to open specific host names
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+
+            <!--
+            Intent filter for HTTP/HTTPS schemes with host value to open specific host names
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -57,19 +60,24 @@
                 <data android:scheme="https"
                     android:host="www.immersivewebview.com"/>
             </intent-filter>
-	    -->
+            -->
+
 
             <!-- Intent filter for HTTP/HTTPS schemes with applinks prefix used to send deeplinks with intents -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http"
+
+                <data
                     android:host="www.immersivewebview.com"
-                    android:pathPrefix="/applinks/" />
-                <data android:scheme="https"
-                android:host="www.immersivewebview.com"
-                android:pathPrefix="/applinks/" />
+                    android:pathPrefix="/applinks/"
+                    android:scheme="http" />
+                <data
+                    android:host="www.immersivewebview.com"
+                    android:pathPrefix="/applinks/"
+                    android:scheme="https" />
             </intent-filter>
         </activity>
 
@@ -90,16 +98,15 @@
                 <action android:name="android.app.action.IMMERSIVEWEBVIEW_SETUP" />
             </intent-filter>
         </receiver>
-
-        <receiver
-            android:name=".ShortCutCreatorReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.app.action.IMMERSIVEWEBVIEW_SHORTCUT_CREATOR_CALLED" />
-            </intent-filter>
-        </receiver>
-
+        <uses-library android:name="com.symbol.emdk" />
     </application>
+    <queries>
+        <package android:name="com.symbol.emdk.emdkservice" />
+    </queries>
+    <uses-permission android:name="com.zebra.provider.READ" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
 </manifest>

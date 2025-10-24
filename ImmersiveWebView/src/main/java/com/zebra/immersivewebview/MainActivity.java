@@ -13,15 +13,17 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.Toast;
 
+import java.net.MalformedURLException;
+import java.net.URISyntaxException;
+import java.net.URL;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
 
 public class MainActivity extends AppCompatActivity {
 
-    private String pendingUrl = null;
-
-    private Preferences shortCutPreferences = null;
+    private Settings appExtraSettings = new Settings();
 
     public static MainActivity mainActivity = null;
 
@@ -51,52 +53,52 @@ public class MainActivity extends AppCompatActivity {
         // Extract URL from intent before creating fragment
         if(intent != null) {
             Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
-            if(intent.getStringExtra(Constants.EXTRA_URL) == null)
-                pendingUrl = extractUrlFromIntent(intent);
+
+            // Check if this is a deeplink URL with Query elements
+            if(isDeepLinkURL(intent))
+            {
+                Log.d(Constants.TAG, "MainActivity::onCreateView::OnCreate Settings using deeplink values");
+                appExtraSettings = extractSettingsFromDeeplLink(intent, null);
+            }
             else
             {
-                extractShortCutPreferencesFromIntent(intent);
+                Log.d(Constants.TAG, "MainActivity::onCreateView::OnCreate Settings using extra data");
+                // Try to extract settings from extra data
+                appExtraSettings = extractSettingsFromIntentExtras(intent, null);
+            }
+            if(appExtraSettings.URL == null || appExtraSettings.URL.isEmpty())
+            {
+                Log.d(Constants.TAG, "MainActivity::onCreateView::OnCreate Trying to get URI from Intent Data");
+                // Try to extract directly the URL from intent data
+                appExtraSettings = extractURLIfWellFormed(intent, null);
             }
         }
-        else
-        {
-            Log.d(Constants.TAG, "MainActivity::OnCreate:: No Intent Received.");
-            pendingUrl = null;
-        }
+
+        // Update unset values from settings using shared preferences
+        appExtraSettings = updateSettingsWthSharedPreferences(appExtraSettings);
 
         // Add WebViewFragment if not already added (to handle orientation changes)
         if (savedInstanceState == null) {
             WebViewFragment webViewFragment = new WebViewFragment();
 
-
-            if(shortCutPreferences != null) {
+            if(appExtraSettings != null) {
                 // Pass shortcut preferences
                 Bundle args = new Bundle();
                 // URL has always a value
-                args.putString(Constants.EXTRA_URL, shortCutPreferences.URL);
-                if(shortCutPreferences.TextZoom != null)
+                args.putString(Constants.EXTRA_URL, appExtraSettings.URL);
+                if(appExtraSettings.TextZoom != null)
                 {
-                    args.putInt(Constants.EXTRA_TEXTZOOM, shortCutPreferences.TextZoom);
+                    args.putInt(Constants.EXTRA_TEXTZOOM, appExtraSettings.TextZoom);
                 }
-                if(shortCutPreferences.SourceURLOverrideSearch != null)
+                if(appExtraSettings.SourceURLOverrideSearch != null)
                 {
-                    args.putString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE, shortCutPreferences.SourceURLOverrideSearch);
+                    args.putString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE, appExtraSettings.SourceURLOverrideSearch);
                 }
-                if(shortCutPreferences.SourceURLOverrideReplace != null)
+                if(appExtraSettings.SourceURLOverrideReplace != null)
                 {
-                    args.putString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE, shortCutPreferences.SourceURLOverrideReplace);
+                    args.putString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE, appExtraSettings.SourceURLOverrideReplace);
                 }
                 webViewFragment.setArguments(args);
-            }
-            else
-
-            if (pendingUrl != null) {
-                // Pass the URL to the fragment if available
-                Log.d(Constants.TAG, "MainActivity::OnCreate::pendingUrl is not null, sending url to webviewfragment: " + pendingUrl);
-                Bundle args = new Bundle();
-                args.putString(Constants.QUERY_URL, pendingUrl);
-                webViewFragment.setArguments(args);
-                pendingUrl = null; // Clear after passing to fragment
             }
 
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
@@ -125,82 +127,164 @@ public class MainActivity extends AppCompatActivity {
         handleIntent(intent);
     }
 
-    private void extractShortCutPreferencesFromIntent(Intent intent)
+    private Settings updateSettingsWthSharedPreferences(Settings source)
     {
-        shortCutPreferences = new Preferences();
+        Settings returnSettings = source;
+        if(returnSettings == null)
+            returnSettings = new Settings();
+
+        SharedPreferences sharedPreferences = this.getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+
+        if(returnSettings.URL == null || returnSettings.URL.isEmpty())
+        {
+            returnSettings.URL = sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL, Constants.DEFAULT_URL);
+        }
+        if(returnSettings.TextZoom == null)
+        {
+            returnSettings.TextZoom = sharedPreferences.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.DEFAULT_TEXT_ZOOM);
+        }
+        if(returnSettings.SourceURLOverrideSearch == null || returnSettings.SourceURLOverrideSearch.isEmpty())
+        {
+            returnSettings.SourceURLOverrideSearch = sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_SEARCH_VALUE, Constants.DEFAULT_URL_OVERRIDE_SEARCH_VALUE);
+        }
+        if(returnSettings.SourceURLOverrideReplace == null || returnSettings.SourceURLOverrideReplace.isEmpty())
+        {
+            returnSettings.SourceURLOverrideReplace = sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE, Constants.DEFAULT_URL_OVERRIDE_REPLACE_VALUE);
+        }
+        return returnSettings;
+    }
+
+
+    private Settings extractSettingsFromIntentExtras(Intent intent, Settings source)
+    {
+        if(intent == null)
+            return source;
+
+        Settings returnSettings = source;
+        if(returnSettings == null)
+            returnSettings = new Settings();
 
         // Update URL if provided in intent
         if (intent.hasExtra(Constants.EXTRA_URL)) {
-            shortCutPreferences.URL = intent.getStringExtra(Constants.EXTRA_URL);
-            pendingUrl = shortCutPreferences.URL;
+            returnSettings.URL = intent.getStringExtra(Constants.EXTRA_URL);
+        }
+        else if(intent.hasExtra(Constants.EXTRA_URL_LC)) {
+            returnSettings.URL = intent.getStringExtra(Constants.EXTRA_URL_LC);
         }
 
-        if(shortCutPreferences.URL == null || shortCutPreferences.URL.isEmpty()){
-            Toast.makeText(this, "URL Not found in shortcut", Toast.LENGTH_LONG).show();
-            Log.e(Constants.TAG, "URL Not found in shortcut");
-            return;
+        if(returnSettings.URL == null || returnSettings.URL.isEmpty()){
+            Log.w(Constants.TAG, "URL Not found in extras");
         }
 
         // Update text zoom if provided in intent
         if (intent.hasExtra(Constants.EXTRA_TEXTZOOM)) {
             int zoom = intent.getIntExtra(Constants.EXTRA_TEXTZOOM, -1);
-            shortCutPreferences.TextZoom = zoom != -1 ? zoom : null;
+            returnSettings.TextZoom = zoom != -1 ? zoom : null;
         }
 
         // Update URL override search value if provided in intent
         if (intent.hasExtra(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE)) {
-            shortCutPreferences.SourceURLOverrideSearch = intent.getStringExtra(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE);
+            returnSettings.SourceURLOverrideSearch = intent.getStringExtra(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE);
         }
 
         // Update URL override replace value if provided in intent
         if (intent.hasExtra(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE)) {
-            shortCutPreferences.SourceURLOverrideReplace = intent.getStringExtra(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE);
+            returnSettings.SourceURLOverrideReplace = intent.getStringExtra(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE);
         }
 
+        return returnSettings;
     }
 
-    /**
-     * Extract URL from intent data
-     * @param intent The intent to extract URL from
-     * @return The URL string or null if not found
-     */
-    private String extractUrlFromIntent(Intent intent) {
-        if (intent != null) {
+    private boolean isDeepLinkURL(Intent intent)
+    {
+        if(intent != null)
+        {
             Uri data = intent.getData();
             if (data != null) {
                 Log.d(Constants.TAG, "Intent data: " + data.toString());
                 String path = data.getPath();
-                if(path != null) {
-                    Log.d(Constants.TAG, "Intent path: " + path);
-                    if (path.startsWith(Constants.DEEP_LINK_PREFIX)) {
-                        // This is a deeplink, expect to get the url in the URL Query
-                        String url = data.getQueryParameter(Constants.QUERY_URL);
-                        if (url != null && !url.isEmpty()) {
-                            Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Found url: " + url);
-                            return url;
-                        } else {
-                            Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: No url found at query parameter: " + Constants.QUERY_URL);
-                        }
-                    }
-                    else
-                    {
-                        return data.toString();
-                    }
+                if (path != null) {
+                    if (path.startsWith(Constants.DEEP_LINK_PREFIX))
+                        return true;
                 }
-            }
-            else
-            {
-                String shortCutURL = intent.getStringExtra(Constants.SHORTCUT_URL);
-                if(shortCutURL != null && shortCutURL.isEmpty() == false)
-                {
-                    // This is a shortcut intent
-                    String url = data.getQueryParameter(Constants.SHORTCUT_URL);
-                    return url;
-                }
-                Log.d(Constants.TAG, "MainActivity::extractUrlFromIntent:: Intent data is null");
             }
         }
-        return null;
+        return false;
+    }
+
+    private Settings extractSettingsFromDeeplLink(Intent intent, Settings source)
+    {
+        Settings returnSettings = source;
+        if(returnSettings == null)
+            returnSettings = new Settings();
+
+        if(intent != null) {
+            Uri data = intent.getData();
+            if (data != null) {
+                if (data.getQueryParameter(Constants.QUERY_URL) != null)
+                    returnSettings.URL = data.getQueryParameter(Constants.QUERY_URL);
+
+                if (data.getQueryParameter(Constants.QUERY_TEXTZOOM) != null)
+                    returnSettings.TextZoom = Integer.valueOf(data.getQueryParameter(Constants.QUERY_TEXTZOOM));
+
+                if (data.getQueryParameter(Constants.QUERY_URL_OVERRIDE_SEARCH_VALUE) != null)
+                    returnSettings.SourceURLOverrideSearch = data.getQueryParameter(Constants.QUERY_URL_OVERRIDE_SEARCH_VALUE);
+
+                if (data.getQueryParameter(Constants.QUERY_URL_OVERRIDE_REPLACE_VALUE) != null)
+                    returnSettings.SourceURLOverrideReplace = data.getQueryParameter(Constants.QUERY_URL_OVERRIDE_REPLACE_VALUE);
+            }
+        }
+        return returnSettings;
+    }
+
+    private Settings extractURLIfWellFormed(Intent intent, Settings source)
+    {
+        Settings returnSettings = source;
+        if(returnSettings == null)
+            returnSettings = new Settings();
+
+        if(intent != null)
+        {
+            Uri data = intent.getData();
+            if(data != null)
+            {
+                String url = data.toString();
+                if (url == null || url.isEmpty()) {
+                    return returnSettings;
+                }
+                else {
+                    // Quick protocol check
+                    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                        return returnSettings;
+                    }
+                    else {
+
+                        try {
+                            // Check URL structure
+                            URL urlObj = new URL(url);
+
+                            // Verify it can be converted to URI (stricter validation)
+                            urlObj.toURI();
+
+                            // Verify protocol
+                            String protocol = urlObj.getProtocol();
+                            if (!"http".equalsIgnoreCase(protocol) && !"https".equalsIgnoreCase(protocol)) {
+                                return returnSettings;
+                            }
+                            else {
+                                if(urlObj.getHost() != null && !urlObj.getHost().isEmpty())
+                                {
+                                    returnSettings.URL = url;
+                                }
+                            }
+                        } catch (MalformedURLException | URISyntaxException e) {
+                            return returnSettings;
+                        }
+                    }
+                }
+            }
+        }
+        return returnSettings;
     }
 
     /**
@@ -209,24 +293,46 @@ public class MainActivity extends AppCompatActivity {
      */
     private void handleIntent(Intent intent) {
         Log.d(Constants.TAG, "MainActivity::handleIntent::");
-        String url = extractUrlFromIntent(intent);
-        if (url != null) {
-            Log.d(Constants.TAG, "MainActivity::handleIntent:: url found: " + url);
-            // Get the WebViewFragment and load the URL
-            WebViewFragment webViewFragment = (WebViewFragment) getSupportFragmentManager()
-                    .findFragmentById(R.id.fragment_container);
-            if (webViewFragment != null) {
-                Log.d(Constants.TAG, "MainActivity::handleIntent:: webviewfragment available, loading : " + url);
-                webViewFragment.loadUrl(url);
-            }
-            else
+
+        Settings valuesFromIntent = new Settings();
+
+        // Check if this is a deeplink URL with Query elements
+        if(isDeepLinkURL(intent))
+        {
+            Log.d(Constants.TAG, "MainActivity::onCreateView::OnCreate Settings using deeplink values");
+            valuesFromIntent = extractSettingsFromDeeplLink(intent, null);
+        }
+        else
+        {
+            Log.d(Constants.TAG, "MainActivity::onCreateView::OnCreate Settings using extra data");
+            // Try to extract settings from extra data
+            valuesFromIntent = extractSettingsFromIntentExtras(intent, null);
+        }
+        if(appExtraSettings.URL == null || appExtraSettings.URL.isEmpty())
+        {
+            Log.d(Constants.TAG, "MainActivity::onCreateView::OnCreate Trying to get URI from Intent Data");
+            // Try to extract directly the URL from intent data
+            valuesFromIntent = extractURLIfWellFormed(intent, null);
+        }
+
+        Log.d(Constants.TAG, "MainActivity::handleIntent:: url found: " + appExtraSettings.URL);
+        // Get the WebViewFragment and load the URL
+        WebViewFragment webViewFragment = (WebViewFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.fragment_container);
+        if (webViewFragment != null) {
+            if(valuesFromIntent.TextZoom != null)
             {
-                Log.d(Constants.TAG, "MainActivity::handleIntent::WebviewFragment not available, can't load url: " + url);
+                Log.d(Constants.TAG, "MainActivity::handleIntent:: webviewfragment available, setting zoom parameter : " + valuesFromIntent.TextZoom);
+                webViewFragment.setTextZoom(valuesFromIntent.TextZoom);
+            }
+            if(valuesFromIntent.URL != null) {
+                Log.d(Constants.TAG, "MainActivity::handleIntent:: webviewfragment available, loading : " + valuesFromIntent.URL);
+                webViewFragment.loadUrl(valuesFromIntent.URL);
             }
         }
         else
         {
-            Log.d(Constants.TAG, "MainActivity::handleIntent:: no url found.");
+            Log.d(Constants.TAG, "MainActivity::handleIntent::WebviewFragment not available, can't process intent");
         }
     }
 

@@ -1,6 +1,6 @@
 package com.zebra.immersivewebview;
 
-public class Preferences {
+public class Settings {
     public String URL = null;
     public Integer TextZoom = null;
     public String SourceURLOverrideSearch = null;

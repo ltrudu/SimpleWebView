@@ -19,10 +19,7 @@ import java.net.URISyntaxException;
 public class WebViewFragment extends Fragment {
 
     private WebView webView;
-    private String url = null;
-    private Integer textZoom = null;
-    private String SourceURLOverrideSearch = null;
-    private String SourceURLOverrideReplace = null;
+    private Settings settings;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -38,8 +35,10 @@ public class WebViewFragment extends Fragment {
             if (args != null) {
                 Log.d(Constants.TAG, "WebViewFragment::onCreateView::Arguments found");
                 if (args.containsKey(Constants.EXTRA_URL)) {
-                    url = args.getString(Constants.EXTRA_URL);
-                    Log.d(Constants.TAG, "WebViewFragment::onCreateView::Argument " + Constants.EXTRA_URL + " found with value: " + url);
+                    if(settings == null)
+                        settings = new Settings();
+                    settings.URL = args.getString(Constants.EXTRA_URL);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView::Argument " + Constants.EXTRA_URL + " found with value: " + settings.URL);
                 }
                 else
                 {
@@ -48,20 +47,26 @@ public class WebViewFragment extends Fragment {
                 }
                 if(args.containsKey(Constants.EXTRA_TEXTZOOM))
                 {
-                    textZoom = args.getInt(Constants.EXTRA_TEXTZOOM);
-                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found TextZoom = " + String.valueOf(textZoom));
+                    if(settings == null)
+                        settings = new Settings();
+                    settings.TextZoom = args.getInt(Constants.EXTRA_TEXTZOOM);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found TextZoom = " + String.valueOf(settings.TextZoom));
 
                 }
                 if(args.containsKey(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE))
                 {
-                    SourceURLOverrideSearch = args.getString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE);
-                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found SourceURLOverrideSearch = " + SourceURLOverrideSearch);
+                    if(settings == null)
+                        settings = new Settings();
+                    settings.SourceURLOverrideSearch = args.getString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found SourceURLOverrideSearch = " + settings.SourceURLOverrideSearch);
 
                 }
                 if(args.containsKey(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE))
                 {
-                    SourceURLOverrideReplace = args.getString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE);
-                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found SourceURLOverrideReplace = " + SourceURLOverrideReplace);
+                    if(settings == null)
+                        settings = new Settings();
+                    settings.SourceURLOverrideReplace = args.getString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE);
+                    Log.d(Constants.TAG, "WebViewFragment::onCreateView:: found SourceURLOverrideReplace = " + settings.SourceURLOverrideReplace);
 
                 }
             }
@@ -70,19 +75,12 @@ public class WebViewFragment extends Fragment {
                 Log.d(Constants.TAG, "WebViewFragment::onCreateView::No arguments found");
             }
 
-            // If no URL from intent, use the one from SharedPreferences
-            if (url == null || url.isEmpty()) {
-                Log.d(Constants.TAG, "WebViewFragment::onCreateView::No url to load set, using SharedPreferences URL");
-                url = getUrlFromSharedPreferences();
-            }
-
             setupWebView();
-            webView.loadUrl(getReplacedURLIfNecessary(url));
+            webView.loadUrl(getReplacedURLIfNecessary(settings.URL));
         }
         else {
             setupWebView();
         }
-
 
         return view;
     }
@@ -98,16 +96,9 @@ public class WebViewFragment extends Fragment {
         webSettings.setBuiltInZoomControls(true);
         webSettings.setDisplayZoomControls(false);
 
-        // Set text zoom from SharedPreferences
-        if(textZoom == null)
-            textZoom = getTextZoomFromSharedPreferences();
-        webSettings.setTextZoom(textZoom);
 
-        if(SourceURLOverrideSearch == null)
-            SourceURLOverrideSearch = getUrlOverrideSearchFromSharedPreferences();
-
-        if(SourceURLOverrideReplace == null)
-            SourceURLOverrideReplace = getUrlOverrideReplaceFromSharedPreferences();
+        if(settings != null && settings.TextZoom != null)
+            webSettings.setTextZoom(settings.TextZoom);
 
         // Set user agent
         webSettings.setUserAgentString(webSettings.getUserAgentString());
@@ -143,25 +134,6 @@ public class WebViewFragment extends Fragment {
         });
     }
 
-    private String getUrlOverrideSearchFromSharedPreferences() {
-        SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_SEARCH_VALUE, Constants.DEFAULT_URL_OVERRIDE_SEARCH_VALUE);
-    }
-
-    private String getUrlOverrideReplaceFromSharedPreferences() {
-        SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL_OVERRIDE_REPLACE_VALUE, Constants.DEFAULT_URL_OVERRIDE_REPLACE_VALUE);
-    }
-
-    private String getUrlFromSharedPreferences() {
-        SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getString(Constants.SHARED_PREFERENCES_URL, Constants.DEFAULT_URL);
-    }
-
-    private int getTextZoomFromSharedPreferences() {
-        SharedPreferences sharedPreferences = getActivity().getSharedPreferences(Constants.SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-        return sharedPreferences.getInt(Constants.SHARED_PREFERENCES_TEXT_ZOOM, Constants.DEFAULT_TEXT_ZOOM);
-    }
 
     @Override
     public void onSaveInstanceState(Bundle outState) {
@@ -215,18 +187,26 @@ public class WebViewFragment extends Fragment {
         }
     }
 
+    public void setTextZoom(Integer textZoom)
+    {
+        if(textZoom != null) {
+            WebSettings webSettings = webView.getSettings();
+            webSettings.setTextZoom(textZoom);
+        }
+    }
+
     private String getReplacedURLIfNecessary(String url) {
-        if(SourceURLOverrideSearch == null || SourceURLOverrideReplace == null ||
-                SourceURLOverrideSearch.isEmpty() == true || SourceURLOverrideReplace.isEmpty() == true) {
+        if(settings == null || settings.SourceURLOverrideSearch == null || settings.SourceURLOverrideReplace == null ||
+                settings.SourceURLOverrideSearch.isEmpty() == true || settings.SourceURLOverrideReplace.isEmpty() == true) {
              Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::SourceURLOverrideSearch is empty");
              return url;
          }
          else
          {
-             String replacedURL = url.replace(SourceURLOverrideSearch, SourceURLOverrideReplace);
+             String replacedURL = url.replace(settings.SourceURLOverrideSearch, settings.SourceURLOverrideReplace);
              Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Overriding URL values: " + url);
-             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Search: " + SourceURLOverrideSearch);
-             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Replace: " + SourceURLOverrideReplace);
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Search: " + settings.SourceURLOverrideSearch);
+             Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Replace: " + settings.SourceURLOverrideReplace);
              Log.d(Constants.TAG, "WebViewClient::getReplacedURLIfNecessary::Result: " + replacedURL);
 
              return replacedURL;
