@@ -37,6 +37,7 @@ public class WebViewFragment extends Fragment {
             Bundle args = getArguments();
             if (args != null) {
                 Log.d(Constants.TAG, "WebViewFragment::onCreateView::Arguments found");
+                IntentDumper.dumpBundleContent(args);
                 if (args.containsKey(Constants.EXTRA_URL)) {
                     if(settings == null)
                         settings = new Settings();
@@ -118,6 +119,7 @@ public class WebViewFragment extends Fragment {
                     try {
                         Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
                         Log.d(Constants.TAG, "WebViewClient::shouldOverrideUrlLoading::Successfully decoded intent URL: " + intent.toString());
+                        IntentDumper.dump(intent);
                         startActivity(intent);
                         return true;
                     } catch (URISyntaxException e) {

@@ -37,6 +37,9 @@ public class MainActivity extends AppCompatActivity {
         if(intent != null) {
             Log.d(Constants.TAG, "MainActivity::OnCreate::Intent Received.");
 
+            IntentDumper.dump(intent);
+
+
             // Check if this was a start activity to register the broadcast receiver
             String autoquit = intent.getStringExtra(Constants.EXTRA_AUTOQUIT);
             if (autoquit != null && autoquit.equalsIgnoreCase("true")) {
@@ -142,6 +145,7 @@ public class MainActivity extends AppCompatActivity {
     public void onNewIntent(@NonNull Intent intent, @NonNull ComponentCaller caller) {
         super.onNewIntent(intent, caller);
         Log.i(Constants.TAG, "MainActivity::onNewIntent()");
+        IntentDumper.dump(intent);
         ContextInfoLogger.logContext(this);
         setIntent(intent);
         handleIntent(intent);

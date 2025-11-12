@@ -4,7 +4,7 @@ public class Constants {
     public static final String TAG = "ImmersiveWV";
 
     public static final String DEFAULT_URL = "https://www.zebra.com";
-    //public static final String  DEFAULT_URL = "http://192.168.1.188:4000";
+    //public static final String  DEFAULT_URL = "https://192.168.1.188:8443";
 
     public static final String  SHARED_PREFERENCES_NAME = "simple_webview";
     public static final String SHARED_PREFERENCES_URL = "url";
