@@ -11,7 +11,6 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.widget.Toast;
 
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
@@ -23,7 +22,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 public class MainActivity extends AppCompatActivity {
 
-    private Settings appExtraSettings = new Settings();
+    private Settings appExtraConfiguration = new Settings();
 
     public static MainActivity mainActivity = null;
 
@@ -62,58 +61,59 @@ public class MainActivity extends AppCompatActivity {
             // Check if this is a deeplink URL with Query elements
             if(isDeepLinkURL(intent))
             {
-                Log.d(Constants.TAG, "MainActivity::OnCreate Settings using deeplink values");
-                appExtraSettings = extractSettingsFromDeeplLink(intent, null);
+                Log.d(Constants.TAG, "MainActivity::OnCreate ExtraConfiguration using deeplink values");
+                appExtraConfiguration = extractSettingsFromDeeplLink(intent, null);
             }
             else if(hasIntentExtrasURL(intent))
             {
-                Log.d(Constants.TAG, "MainActivity::OnCreate Settings using extra data");
+                Log.d(Constants.TAG, "MainActivity::OnCreate ExtraConfiguration using extra data");
                 // Try to extract settings from extra data
-                appExtraSettings = extractSettingsFromIntentExtras(intent, null);
+                appExtraConfiguration = extractSettingsFromIntentExtras(intent, null);
             }
-            if(appExtraSettings.URL == null || appExtraSettings.URL.isEmpty())
+            if(appExtraConfiguration.URL == null || appExtraConfiguration.URL.isEmpty())
             {
-                Log.d(Constants.TAG, "MainActivity::OnCreate appExtraSettings.URL is null or empty. Trying to get URI from Intent Data if available. appExtraSettings value:" + appExtraSettings.toString());
+                Log.d(Constants.TAG, "MainActivity::OnCreate appExtraConfiguration.URL is null or empty. Trying to get URI from Intent Data if available. appExtraConfiguration value:" + appExtraConfiguration.toString());
                 if(hasIntentData(intent)) {
-                    Log.d(Constants.TAG, "MainActivity::OnCreate appExtraSettings.URL is null or empty. Intend data found, trying to extract url.");
+                    Log.d(Constants.TAG, "MainActivity::OnCreate appExtraConfiguration.URL is null or empty. Intend data found, trying to extract url.");
                     // Try to extract directly the URL from intent data
-                    appExtraSettings = extractURLIfWellFormed(intent, appExtraSettings);
-                    Log.d(Constants.TAG, "MainActivity::OnCreate appExtraSettings after trying to extract URL from intent: " + appExtraSettings.toString());
+                    appExtraConfiguration = extractURLIfWellFormed(intent, appExtraConfiguration);
+                    Log.d(Constants.TAG, "MainActivity::OnCreate appExtraConfiguration after trying to extract URL from intent: " + appExtraConfiguration.toString());
                 }
                 else
                 {
-                    Log.d(Constants.TAG, "MainActivity::OnCreate appExtraSettings.URL is null or empty. Intend data not found.");
+                    Log.d(Constants.TAG, "MainActivity::OnCreate appExtraConfiguration.URL is null or empty. Intend data not found.");
                 }
             }
         }
 
         // Update unset values from settings using shared preferences
-        Log.d(Constants.TAG, "MainActivity::Update unset values from settings using shared preferences, before update: " + appExtraSettings.toString());
-        appExtraSettings = updateSettingsWthSharedPreferences(appExtraSettings);
-        Log.d(Constants.TAG, "MainActivity::Update unset values from settings using shared preferences, after update: " + appExtraSettings.toString());
+        Log.d(Constants.TAG, "MainActivity::Update ExtraConfiguration with values from SharedPreferences if necessary");
+        Log.d(Constants.TAG, "MainActivity::ExtraConfiguration before UPDATE : " + appExtraConfiguration.toString());
+        appExtraConfiguration = updateSettingsWthSharedPreferences(appExtraConfiguration);
+        Log.d(Constants.TAG, "MainActivity::ExtraConfiguration after update: " + appExtraConfiguration.toString());
 
         // Add WebViewFragment if not already added (to handle orientation changes)
         if (savedInstanceState == null) {
             Log.d(Constants.TAG, "MainActivity::savedInstanceState is null, new creation of the webviewfragment");
             WebViewFragment webViewFragment = new WebViewFragment();
 
-            if(appExtraSettings != null) {
-                Log.d(Constants.TAG, "MainActivity::appExtraSettings is not null, using its parameters to pass to the webview as extra arguments, using Settings: " + appExtraSettings.toString());
+            if(appExtraConfiguration != null) {
+                Log.d(Constants.TAG, "MainActivity::appExtraConfiguration is not null, using its parameters to pass to the webview as extra arguments, using Settings: " + appExtraConfiguration.toString());
                 // Pass shortcut preferences
                 Bundle args = new Bundle();
                 // URL has always a value
-                args.putString(Constants.EXTRA_URL, appExtraSettings.URL);
-                if(appExtraSettings.TextZoom != null)
+                args.putString(Constants.EXTRA_URL, appExtraConfiguration.URL);
+                if(appExtraConfiguration.TextZoom != null)
                 {
-                    args.putInt(Constants.EXTRA_TEXTZOOM, appExtraSettings.TextZoom);
+                    args.putInt(Constants.EXTRA_TEXTZOOM, appExtraConfiguration.TextZoom);
                 }
-                if(appExtraSettings.SourceURLOverrideSearch != null)
+                if(appExtraConfiguration.SourceURLOverrideSearch != null)
                 {
-                    args.putString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE, appExtraSettings.SourceURLOverrideSearch);
+                    args.putString(Constants.EXTRA_URL_OVERRIDE_SEARCH_VALUE, appExtraConfiguration.SourceURLOverrideSearch);
                 }
-                if(appExtraSettings.SourceURLOverrideReplace != null)
+                if(appExtraConfiguration.SourceURLOverrideReplace != null)
                 {
-                    args.putString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE, appExtraSettings.SourceURLOverrideReplace);
+                    args.putString(Constants.EXTRA_URL_OVERRIDE_REPLACE_VALUE, appExtraConfiguration.SourceURLOverrideReplace);
                 }
                 webViewFragment.setArguments(args);
             }
@@ -153,7 +153,7 @@ public class MainActivity extends AppCompatActivity {
 
     private Settings updateSettingsWthSharedPreferences(Settings source)
     {
-        Log.i(Constants.TAG, "-------------------------MaiActivity::updateSettingsWthSharedPreferences----------------------------");
+        Log.i(Constants.TAG, "-------------------------MaiActivity::updateSettingsWthSharedPreferences BEGIN ----------------------------");
         Settings returnSettings = source;
         if(returnSettings == null) {
             Log.i(Constants.TAG, "updateSettingsWthSharedPreferences:: No source settings provided starting with fresh settings.");
@@ -205,6 +205,7 @@ public class MainActivity extends AppCompatActivity {
         {
             Log.i(Constants.TAG, "updateSettingsWthSharedPreferences:: settings.SourceURLOverrideReplace is already defined, keeping original value : " + returnSettings.SourceURLOverrideReplace);
         }
+        Log.i(Constants.TAG, "-------------------------MaiActivity::updateSettingsWthSharedPreferences END ----------------------------");
         return returnSettings;
     }
 
@@ -511,15 +512,15 @@ public class MainActivity extends AppCompatActivity {
             // Try to extract settings from extra data
             valuesFromIntent = extractSettingsFromIntentExtras(intent, valuesFromIntent);
         }
-        if(appExtraSettings.URL == null || appExtraSettings.URL.isEmpty())
+        if(appExtraConfiguration.URL == null || appExtraConfiguration.URL.isEmpty())
         {
-            Log.d(Constants.TAG, "MainActivity::handleIntent appExtraSettings.URL is null or empty, Trying to get URI from Intent Data\nSettings before:" + valuesFromIntent.toString());
+            Log.d(Constants.TAG, "MainActivity::handleIntent appExtraConfiguration.URL is null or empty, Trying to get URI from Intent Data\nSettings before:" + valuesFromIntent.toString());
             // Try to extract directly the URL from intent data
             valuesFromIntent = extractURLIfWellFormed(intent, valuesFromIntent);
             Log.d(Constants.TAG, "MainActivity::handleIntent Settings after:" + valuesFromIntent.toString());
         }
 
-        Log.d(Constants.TAG, "MainActivity::handleIntent:: url found: " + appExtraSettings.URL);
+        Log.d(Constants.TAG, "MainActivity::handleIntent:: url found: " + appExtraConfiguration.URL);
         // Get the WebViewFragment and load the URL
         WebViewFragment webViewFragment = (WebViewFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.fragment_container);
